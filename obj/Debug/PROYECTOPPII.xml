@@ -1,0 +1,134 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+PROYECTOPPII
+</name>
+</assembly>
+<members>
+<member name="T:PROYECTOPPII.My.MyWebExtension">
+ <summary>
+ Módulo usado para definir las propiedades que están disponibles en el espacio de nombres My para proyectos web.
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="P:PROYECTOPPII.My.MyWebExtension.Computer">
+ <summary>
+ Devuelve información sobre el equipo host.
+ </summary>
+</member>
+<member name="P:PROYECTOPPII.My.MyWebExtension.User">
+ <summary>
+ Devuelve información del usuario web actual.
+ </summary>
+</member>
+<member name="P:PROYECTOPPII.My.MyWebExtension.Request">
+ <summary>
+ Devuelve un objeto Request.
+ </summary>
+</member>
+<member name="P:PROYECTOPPII.My.MyWebExtension.Response">
+ <summary>
+ Devuelve un objeto Response.
+ </summary>
+</member>
+<member name="P:PROYECTOPPII.My.MyWebExtension.Log">
+ <summary>
+ Devuelve el objeto de registro Asp.
+ </summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtRazonSocial">
+<summary>
+Control txtRazonSocial.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtDomicilio">
+<summary>
+Control txtDomicilio.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtTelefono">
+<summary>
+Control txtTelefono.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtDNI">
+<summary>
+Control txtDNI.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtCuit">
+<summary>
+Control txtCuit.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtIdProvincia">
+<summary>
+Control txtIdProvincia.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtIdLocalidad">
+<summary>
+Control txtIdLocalidad.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtIdConIva">
+<summary>
+Control txtIdConIva.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._txtIdCliente">
+<summary>
+Control txtIdCliente.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._btnAgregar">
+<summary>
+Control btnAgregar.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._btnModificar">
+<summary>
+Control btnModificar.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._btnEliminar">
+<summary>
+Control btnEliminar.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._btnConsultar">
+<summary>
+Control btnConsultar.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._lblMensaje">
+<summary>
+Control lblMensaje.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Clientes._gvClientes">
+<summary>
+Control gvClientes.
+</summary>
+</member>
+<member name="F:PROYECTOPPII.Site._form1">
+<summary>
+control form1.
+</summary>
+<remarks>
+Campo generado automáticamente.
+Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+</remarks>
+</member>
+<member name="F:PROYECTOPPII.Site._ContentPlaceHolder1">
+<summary>
+Control ContentPlaceHolder1.
+</summary>
+<remarks>
+Campo generado automáticamente.
+Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+</remarks>
+</member>
+</members>
+</doc>
