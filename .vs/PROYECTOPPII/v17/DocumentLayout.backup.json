@@ -3,36 +3,68 @@
   "WorkspaceRootPath": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\inicio.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:inicio.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\registrosventas.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:registrosventas.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\clientes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:clientes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\productos.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:productos.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|c:\\julia\\3ro. analista de sistemas\\ppii\\proyecto - ppii\\proyectoppii\\proveedores.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:proveedores.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\registrosventas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:registrosventas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\proveedores.aspx.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:proveedores.aspx.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\productos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:productos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\clientes.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:clientes.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\clientes.aspx.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:clientes.aspx.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\site.master||{B30AFBFF-D992-43B7-B62D-2642580A2883}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:site.master||{B30AFBFF-D992-43B7-B62D-2642580A2883}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\proveedores.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:proveedores.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\site.master||{B30AFBFF-D992-43B7-B62D-2642580A2883}",
-      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:site.master||{B30AFBFF-D992-43B7-B62D-2642580A2883}"
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|c:\\julia\\3ro. analista de sistemas\\ppii\\proyecto - ppii\\proyectoppii\\clientes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:clientes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\clientes.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:clientes.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\nuevaventa.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:nuevaventa.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\nuevaventa.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:nuevaventa.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\inicio.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:inicio.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\proveedores.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:proveedores.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\nuevacompra.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:nuevacompra.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\nuevacompra.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:nuevacompra.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\registroscompras.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:registroscompras.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\clientes.aspx.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{21A6A6FA-677F-41BC-A451-50B2F25CABAE}|PROYECTOPPII.vbproj|solutionrelative:clientes.aspx.designer.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,72 +74,50 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Proveedores.aspx.designer.vb",
-              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx.designer.vb",
-              "RelativeDocumentMoniker": "Proveedores.aspx.designer.vb",
-              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx.designer.vb",
-              "RelativeToolTip": "Proveedores.aspx.designer.vb",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABTAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-11-12T20:31:10.553Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Proveedores.aspx.vb",
-              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx.vb",
-              "RelativeDocumentMoniker": "Proveedores.aspx.vb",
-              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx.vb",
-              "RelativeToolTip": "Proveedores.aspx.vb",
-              "ViewState": "AgIAACAAAAAAAAAAAAAAACIAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-11-12T20:30:53.854Z",
+              "Title": "RegistrosVentas.aspx",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\RegistrosVentas.aspx",
+              "RelativeDocumentMoniker": "RegistrosVentas.aspx",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\RegistrosVentas.aspx",
+              "RelativeToolTip": "RegistrosVentas.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-03-21T23:11:09.937Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Proveedores.aspx",
-              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx",
-              "RelativeDocumentMoniker": "Proveedores.aspx",
-              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx",
-              "RelativeToolTip": "Proveedores.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-11-12T20:22:43.84Z"
+              "DocumentIndex": 0,
+              "Title": "RegistrosVentas.aspx.vb",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\RegistrosVentas.aspx.vb",
+              "RelativeDocumentMoniker": "RegistrosVentas.aspx.vb",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\RegistrosVentas.aspx.vb",
+              "RelativeToolTip": "RegistrosVentas.aspx.vb",
+              "ViewState": "AgIAAHEBAAAAAAAAAAAuwFMBAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-26T19:17:37.054Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "Clientes.aspx.vb",
               "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Clientes.aspx.vb",
               "RelativeDocumentMoniker": "Clientes.aspx.vb",
               "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Clientes.aspx.vb",
               "RelativeToolTip": "Clientes.aspx.vb",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAACJAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAMQAAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-11-12T20:00:48.145Z"
+              "WhenOpened": "2026-03-12T15:20:02.156Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Clientes.aspx.designer.vb",
-              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Clientes.aspx.designer.vb",
-              "RelativeDocumentMoniker": "Clientes.aspx.designer.vb",
-              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Clientes.aspx.designer.vb",
-              "RelativeToolTip": "Clientes.aspx.designer.vb",
-              "ViewState": "AgIAADsAAAAAAAAAAAAUwFoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-11-12T20:00:15.408Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "Clientes.aspx",
               "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Clientes.aspx",
               "RelativeDocumentMoniker": "Clientes.aspx",
@@ -115,25 +125,12 @@
               "RelativeToolTip": "Clientes.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-11-12T19:59:52.216Z",
+              "WhenOpened": "2026-03-16T22:25:50.718Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Inicio.aspx",
-              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Inicio.aspx",
-              "RelativeDocumentMoniker": "Inicio.aspx",
-              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Inicio.aspx",
-              "RelativeToolTip": "Inicio.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-11-12T19:31:32.446Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 4,
               "Title": "Site.Master",
               "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Site.Master",
               "RelativeDocumentMoniker": "Site.Master",
@@ -142,6 +139,144 @@
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
               "WhenOpened": "2025-11-12T19:28:40.59Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Productos.aspx.vb",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Productos.aspx.vb",
+              "RelativeDocumentMoniker": "Productos.aspx.vb",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Productos.aspx.vb",
+              "RelativeToolTip": "Productos.aspx.vb",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAmwIgAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-19T15:02:13.881Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Productos.aspx",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Productos.aspx",
+              "RelativeDocumentMoniker": "Productos.aspx",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Productos.aspx",
+              "RelativeToolTip": "Productos.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-03-19T13:02:41.275Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Proveedores.aspx.vb",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx.vb",
+              "RelativeDocumentMoniker": "Proveedores.aspx.vb",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx.vb",
+              "RelativeToolTip": "Proveedores.aspx.vb",
+              "ViewState": "AgIAABYAAAAAAAAAAAAgwBEAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-16T23:42:08.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Proveedores.aspx",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx",
+              "RelativeDocumentMoniker": "Proveedores.aspx",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Proveedores.aspx",
+              "RelativeToolTip": "Proveedores.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-03-16T23:35:15.385Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NuevaVenta.aspx.vb",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaVenta.aspx.vb",
+              "RelativeDocumentMoniker": "NuevaVenta.aspx.vb",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaVenta.aspx.vb",
+              "RelativeToolTip": "NuevaVenta.aspx.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-21T23:03:18.86Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "NuevaCompra.aspx",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaCompra.aspx",
+              "RelativeDocumentMoniker": "NuevaCompra.aspx",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaCompra.aspx",
+              "RelativeToolTip": "NuevaCompra.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-03-21T23:46:35.475Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Inicio.aspx",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Inicio.aspx",
+              "RelativeDocumentMoniker": "Inicio.aspx",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Inicio.aspx",
+              "RelativeToolTip": "Inicio.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-11-12T19:31:32.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "NuevaVenta.aspx",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaVenta.aspx",
+              "RelativeDocumentMoniker": "NuevaVenta.aspx",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaVenta.aspx",
+              "RelativeToolTip": "NuevaVenta.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-03-21T21:41:06.33Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "NuevaCompra.aspx.vb",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaCompra.aspx.vb",
+              "RelativeDocumentMoniker": "NuevaCompra.aspx.vb",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\NuevaCompra.aspx.vb",
+              "RelativeToolTip": "NuevaCompra.aspx.vb",
+              "ViewState": "AgIAAAMAAAAAAAAAAAA6wA0AAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-22T00:02:05.742Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "RegistrosCompras.aspx",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\RegistrosCompras.aspx",
+              "RelativeDocumentMoniker": "RegistrosCompras.aspx",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\RegistrosCompras.aspx",
+              "RelativeToolTip": "RegistrosCompras.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-03-22T00:03:56.625Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Clientes.aspx.designer.vb",
+              "DocumentMoniker": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Clientes.aspx.designer.vb",
+              "RelativeDocumentMoniker": "Clientes.aspx.designer.vb",
+              "ToolTip": "C:\\JULIA\\3ro. Analista de Sistemas\\PPII\\PROYECTO - PPII\\PROYECTOPPII\\Clientes.aspx.designer.vb",
+              "RelativeToolTip": "Clientes.aspx.designer.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-14T19:50:29.86Z",
               "EditorCaption": ""
             }
           ]

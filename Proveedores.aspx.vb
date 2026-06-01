@@ -1,129 +1,326 @@
 ﻿Imports System.Data
 Imports System.Data.SqlClient
 
-
-Partial Class Proveedores
+Public Class Proveedores
     Inherits System.Web.UI.Page
 
-    Dim conexion As New SqlConnection("Data Source=DESKTOP-9ACFPBO\SQLEXPRESS03;Initial Catalog=BDTIGREINSUMOS;Integrated Security=True")
+    Dim conexion As String = "Data Source=DESKTOP-9ACFPBO\SQLEXPRESS03;Initial Catalog=BDTIGREINSUMOS;Integrated Security=True"
 
     Protected Sub Page_Load(sender As Object, e As EventArgs) Handles Me.Load
+
         If Not IsPostBack Then
-            CargarProveedores()
+
+            CargarProveedores("")
             CargarProvincias()
             CargarLocalidades()
-            CargarCondIVA()
+            CargarCondIva()
+
         End If
+
     End Sub
 
-    Sub CargarProveedores()
-        Try
-            Dim da As New SqlDataAdapter("SELECT * FROM T_PROVEEDORES", conexion)
+    '========================
+    ' MOSTRAR PROVEEDORES
+    '========================
+
+    Sub CargarProveedores(filtro As String)
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String = "SELECT * FROM T_PROVEEDORES a
+            INNER JOIN T_PROVINCIAS b ON b.IdProvincia=a.IdProvincia
+            INNER JOIN T_LOCALIDADES c ON c.IdLocalidad=a.IdLocalidad
+            INNER JOIN T_CONDIVA d ON d.IdConIva=a.IdCodIva
+            WHERE RazonSocial LIKE @filtro"
+
+            Dim cmd As New SqlCommand(sql, con)
+
+            cmd.Parameters.AddWithValue("@filtro", "%" & filtro & "%")
+
+            Dim da As New SqlDataAdapter(cmd)
+
             Dim dt As New DataTable
+
             da.Fill(dt)
+
             gvProveedores.DataSource = dt
             gvProveedores.DataBind()
-        Catch ex As Exception
-            lblMensaje.Text = "Error al cargar proveedores: " & ex.Message
-        End Try
+
+        End Using
+
     End Sub
+
+    Sub CargarCondIva()
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String = "SELECT IdConIva, CondicionIva FROM T_CONDIVA"
+
+            Dim da As New SqlDataAdapter(sql, con)
+            Dim dt As New DataTable()
+
+            da.Fill(dt)
+
+            ddlCondIva.DataSource = dt
+            ddlCondIva.DataTextField = "CondicionIva"
+            ddlCondIva.DataValueField = "IdConIva"
+            ddlCondIva.DataBind()
+
+        End Using
+
+    End Sub
+    '========================
+    ' CARGAR PROVINCIAS
+    '========================
 
     Sub CargarProvincias()
-        Dim da As New SqlDataAdapter("SELECT IdProvincia,Provincia FROM T_PROVINCIAS", conexion)
-        Dim dt As New DataTable
-        da.Fill(dt)
-        ddlProvincia.DataSource = dt
-        ddlProvincia.DataTextField = "Provincia"
-        ddlProvincia.DataValueField = "IdProvincia"
-        ddlProvincia.DataBind()
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String = "SELECT IdProvincia, Provincia FROM T_PROVINCIAS"
+
+            Dim da As New SqlDataAdapter(sql, con)
+            Dim dt As New DataTable
+
+            da.Fill(dt)
+
+            ddlProvincia.DataSource = dt
+            ddlProvincia.DataTextField = "Provincia"
+            ddlProvincia.DataValueField = "IdProvincia"
+            ddlProvincia.DataBind()
+
+            ddlProvincia.Items.Insert(0, New ListItem("Seleccione Provincia", "1"))
+
+        End Using
+
     End Sub
+
+    '========================
+    ' CARGAR LOCALIDADES
+    '========================
 
     Sub CargarLocalidades()
-        Dim da As New SqlDataAdapter("SELECT IdLocalidad, Localidad FROM T_LOCALIDADES", conexion)
-        Dim dt As New DataTable
-        da.Fill(dt)
-        ddlLocalidad.DataSource = dt
-        ddlLocalidad.DataTextField = "Localidad"
-        ddlLocalidad.DataValueField = "IdLocalidad"
-        ddlLocalidad.DataBind()
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String = "SELECT IdLocalidad, Localidad FROM T_LOCALIDADES"
+
+            Dim da As New SqlDataAdapter(sql, con)
+            Dim dt As New DataTable
+
+            da.Fill(dt)
+
+            ddlLocalidad.DataSource = dt
+            ddlLocalidad.DataTextField = "Localidad"
+            ddlLocalidad.DataValueField = "IdLocalidad"
+            ddlLocalidad.DataBind()
+
+            ddlLocalidad.Items.Insert(0, New ListItem("Seleccione Localidad", "1"))
+
+        End Using
+
     End Sub
 
-    Sub CargarCondIVA()
-        Dim da As New SqlDataAdapter("SELECT IdConIva, CondicionIva FROM T_CONDIVA", conexion)
-        Dim dt As New DataTable
-        da.Fill(dt)
-        ddlCodIva.DataSource = dt
-        ddlCodIva.DataTextField = "CondicionIva"
-        ddlCodIva.DataValueField = "IdConIva"
-        ddlCodIva.DataBind()
+
+    '========================
+    ' BUSCAR
+    '========================
+
+    Protected Sub btnConsultar_Click(sender As Object, e As EventArgs) Handles btnConsultar.Click
+
+        CargarProveedores(txtBuscar.Text)
+
     End Sub
+
+    '========================
+    ' AGREGAR PROVEEDORES
+    '========================
 
     Protected Sub btnAgregar_Click(sender As Object, e As EventArgs) Handles btnAgregar.Click
-        Try
-            Dim cmd As New SqlCommand("INSERT INTO T_PROVEEDORES (RazonSocial, Cuit, Domicilio, IdLocalidad, IdProvincia, IdCodIva) VALUES (@Razon, @Cuit, @Dom, @Loc, @Prov, @Iva)", conexion)
-            cmd.Parameters.AddWithValue("@Razon", txtRazon.Text)
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String = "INSERT INTO T_PROVEEDORES
+            (RazonSocial,Cuit,Domicilio,IdLocalidad,IdProvincia,IdCodIva,Telefono)
+            VALUES
+            (@RazonSocial,@Cuit,@Domicilio,@IdLocalidad,@IdProvincia,@IdCodIva,@Telefono)"
+
+            Dim cmd As New SqlCommand(sql, con)
+
+            cmd.Parameters.AddWithValue("@RazonSocial", txtRazonSocial.Text)
             cmd.Parameters.AddWithValue("@Cuit", txtCuit.Text)
-            cmd.Parameters.AddWithValue("@Dom", txtDomicilio.Text)
-            cmd.Parameters.AddWithValue("@Loc", ddlLocalidad.SelectedValue)
-            cmd.Parameters.AddWithValue("@Prov", ddlProvincia.SelectedValue)
-            cmd.Parameters.AddWithValue("@Iva", ddlCodIva.SelectedValue)
-            conexion.Open()
+            cmd.Parameters.AddWithValue("@Domicilio", txtDomicilio.Text)
+            cmd.Parameters.AddWithValue("@IdLocalidad", ddlLocalidad.SelectedValue)
+            cmd.Parameters.AddWithValue("@IdProvincia", ddlProvincia.SelectedValue)
+            cmd.Parameters.AddWithValue("@IdCodIva", ddlCondIva.SelectedValue)
+            cmd.Parameters.AddWithValue("@Telefono", txtTelefono.Text)
+
+
+            con.Open()
             cmd.ExecuteNonQuery()
-            conexion.Close()
-            CargarProveedores()
-            lblMensaje.Text = "Proveedor agregado correctamente."
-        Catch ex As Exception
-            lblMensaje.Text = "Error al agregar: " & ex.Message
-            conexion.Close()
-        End Try
+
+        End Using
+
+        lblMensaje.Text = "Proveedor agregado correctamente"
+
+        LimpiarCampos()
+
+
+        CargarProveedores("")
+
     End Sub
 
-    Protected Sub gvProveedores_SelectedIndexChanged(sender As Object, e As EventArgs) Handles gvProveedores.SelectedIndexChanged
-        Dim fila As GridViewRow = gvProveedores.SelectedRow
-        ViewState("IdProveedor") = gvProveedores.SelectedDataKey.Value
-        txtRazon.Text = fila.Cells(1).Text
-        txtCuit.Text = fila.Cells(2).Text
-        txtDomicilio.Text = fila.Cells(3).Text
-        ddlProvincia.SelectedValue = fila.Cells(4).Text
-        ddlLocalidad.SelectedValue = fila.Cells(5).Text
-        ddlCodIva.SelectedValue = fila.Cells(6).Text
+
+
+    '========================
+    ' PAGINACION
+    '========================
+
+    Protected Sub gvProveedores_PageIndexChanging(sender As Object, e As GridViewPageEventArgs)
+
+        gvProveedores.PageIndex = e.NewPageIndex
+
+        CargarProveedores(txtBuscar.Text)
+
     End Sub
+
+
+
+    '========================
+    ' MODIFICAR
+    '========================
 
     Protected Sub btnModificar_Click(sender As Object, e As EventArgs) Handles btnModificar.Click
-        Try
-            Dim id As Integer = ViewState("IdProveedor")
-            Dim cmd As New SqlCommand("UPDATE T_PROVEEDORES SET RazonSocial=@Razon, Cuit=@Cuit, Domicilio=@Dom, IdLocalidad=@Loc, IdProvincia=@Prov, IdCodIva=@Iva WHERE IdProveedor=@Id", conexion)
-            cmd.Parameters.AddWithValue("@Razon", txtRazon.Text)
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String = "UPDATE T_PROVEEDORES SET
+            RazonSocial=@RazonSocial,
+            Cuit=@Cuit,
+            Domicilio=@Domicilio,
+            IdLocalidad=@IdLocalidad,
+            IdProvincia=@IdProvincia,
+            IdCodIva=@IdCodIva,
+            Telefono=@Telefono
+            WHERE IdProveedor=@IdProveedor"
+
+            Dim cmd As New SqlCommand(sql, con)
+
+            cmd.Parameters.AddWithValue("@IdProveedor", txtIdProveedor.Text)
+            cmd.Parameters.AddWithValue("@RazonSocial", txtRazonSocial.Text)
             cmd.Parameters.AddWithValue("@Cuit", txtCuit.Text)
-            cmd.Parameters.AddWithValue("@Dom", txtDomicilio.Text)
-            cmd.Parameters.AddWithValue("@Loc", ddlLocalidad.SelectedValue)
-            cmd.Parameters.AddWithValue("@Prov", ddlProvincia.SelectedValue)
-            cmd.Parameters.AddWithValue("@Iva", ddlCodIva.SelectedValue)
-            cmd.Parameters.AddWithValue("@Id", id)
-            conexion.Open()
+            cmd.Parameters.AddWithValue("@Telefono", txtTelefono.Text)
+            cmd.Parameters.AddWithValue("@Domicilio", txtDomicilio.Text)
+            cmd.Parameters.AddWithValue("@IdLocalidad", ddlLocalidad.SelectedValue)
+            cmd.Parameters.AddWithValue("@IdProvincia", ddlProvincia.SelectedValue)
+            cmd.Parameters.AddWithValue("@IdCodIva", ddlCondIva.SelectedValue)
+
+
+            con.Open()
             cmd.ExecuteNonQuery()
-            conexion.Close()
-            CargarProveedores()
-            lblMensaje.Text = "Proveedor modificado correctamente."
-        Catch ex As Exception
-            lblMensaje.Text = "Error al modificar: " & ex.Message
-            conexion.Close()
-        End Try
+
+        End Using
+
+        lblMensaje.Text = "Proveedor modificado correctamente"
+
+        LimpiarCampos()
+
+        CargarProveedores("")
+
     End Sub
 
-    Protected Sub btnEliminar_Click(sender As Object, e As EventArgs) Handles btnEliminar.Click
+    '========================
+    ' ELIMINAR
+    '========================
+
+    Protected Sub gvProveedores_RowCommand(sender As Object, e As GridViewCommandEventArgs) Handles gvProveedores.RowCommand
+
+        If e.CommandName = "Eliminar" Then
+
+            Dim id As Integer = Convert.ToInt32(e.CommandArgument)
+
+            Using con As New SqlConnection(conexion)
+
+                Dim sql As String = "DELETE FROM T_PROVEEDORES WHERE IdProveedor=@Id"
+
+                Dim cmd As New SqlCommand(sql, con)
+
+                cmd.Parameters.AddWithValue("@Id", id)
+
+                con.Open()
+                cmd.ExecuteNonQuery()
+
+            End Using
+
+            lblMensaje.Text = "Proveedor eliminado"
+
+            CargarProveedores("")
+
+        End If
+
+        '========================
+        ' EDITAR (CARGAR FORMULARIO)
+        '========================
+        If e.CommandName = "Editar" Then
+
+            Dim id As Integer = Convert.ToInt32(e.CommandArgument)
+
+            Using con As New SqlConnection(conexion)
+
+                Dim sql As String = "SELECT * FROM T_PROVEEDORES WHERE IdProveedor=@Id"
+
+                Dim cmd As New SqlCommand(sql, con)
+                cmd.Parameters.AddWithValue("@Id", id)
+
+                con.Open()
+
+                Dim dr As SqlDataReader = cmd.ExecuteReader()
+
+                If dr.Read() Then
+
+                    txtIdProveedor.Text = dr("IdProveedor").ToString()
+                    txtRazonSocial.Text = dr("RazonSocial").ToString()
+                    txtCuit.Text = dr("Cuit").ToString()
+                    txtDomicilio.Text = dr("Domicilio").ToString()
+
+                    ddlLocalidad.SelectedValue = dr("IdLocalidad").ToString()
+                    ddlProvincia.SelectedValue = dr("IdProvincia").ToString()
+                    ddlCondIva.SelectedValue = dr("IdCodIva").ToString()
+                    txtTelefono.Text = dr("Telefono").ToString()
+
+
+                End If
+
+            End Using
+
+            lblMensaje.Text = "Proveedor cargado para edición"
+
+        End If
+
+    End Sub
+
+
+    '========================
+    ' LIMPIAR CAMPOS
+    '========================
+
+    Sub LimpiarCampos()
+
+        txtIdProveedor.Text = ""
+        txtRazonSocial.Text = ""
+        txtCuit.Text = ""
+        txtDomicilio.Text = ""
+        txtTelefono.Text = ""
+
+
+    End Sub
+
+    Protected Sub btnCerrar_Click(sender As Object, e As EventArgs)
         Try
-            Dim id As Integer = ViewState("IdProveedor")
-            Dim cmd As New SqlCommand("DELETE FROM T_PROVEEDORES WHERE IdProveedor=@Id", conexion)
-            cmd.Parameters.AddWithValue("@Id", id)
-            conexion.Open()
-            cmd.ExecuteNonQuery()
-            conexion.Close()
-            CargarProveedores()
-            lblMensaje.Text = "Proveedor eliminado correctamente."
+            Response.Redirect("Inicio.aspx")
+
         Catch ex As Exception
-            lblMensaje.Text = "Error al eliminar: " & ex.Message
-            conexion.Close()
+
         End Try
     End Sub
 End Class

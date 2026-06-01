@@ -1,24 +1,150 @@
-﻿Option Strict On
+﻿'------------------------------------------------------------------------------
+' <generado automáticamente>
+'     Este código fue generado por una herramienta.
+'
+'     Los cambios en este archivo podrían causar un comportamiento incorrecto y se perderán si
+'     se vuelve a generar el código. 
+' </generado automáticamente>
+'------------------------------------------------------------------------------
+
+Option Strict On
 Option Explicit On
+
 
 Partial Public Class Proveedores
 
-    Protected WithEvents lblRazon As Global.System.Web.UI.WebControls.Label
-    Protected WithEvents txtRazon As Global.System.Web.UI.WebControls.TextBox
-    Protected WithEvents lblCuit As Global.System.Web.UI.WebControls.Label
+    '''<summary>
+    '''Control txtRazonSocial.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents txtRazonSocial As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''Control txtCuit.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
     Protected WithEvents txtCuit As Global.System.Web.UI.WebControls.TextBox
-    Protected WithEvents lblDomicilio As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''Control txtTelefono.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents txtTelefono As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''Control txtDomicilio.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
     Protected WithEvents txtDomicilio As Global.System.Web.UI.WebControls.TextBox
-    Protected WithEvents lblProvincia As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''Control ddlCondIva.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents ddlCondIva As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''Control ddlProvincia.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
     Protected WithEvents ddlProvincia As Global.System.Web.UI.WebControls.DropDownList
-    Protected WithEvents lblLocalidad As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''Control ddlLocalidad.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
     Protected WithEvents ddlLocalidad As Global.System.Web.UI.WebControls.DropDownList
-    Protected WithEvents lblCodIva As Global.System.Web.UI.WebControls.Label
-    Protected WithEvents ddlCodIva As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''Control txtIdProveedor.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents txtIdProveedor As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''Control btnAgregar.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
     Protected WithEvents btnAgregar As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''Control btnModificar.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
     Protected WithEvents btnModificar As Global.System.Web.UI.WebControls.Button
-    Protected WithEvents btnEliminar As Global.System.Web.UI.WebControls.Button
-    Protected WithEvents gvProveedores As Global.System.Web.UI.WebControls.GridView
+
+    '''<summary>
+    '''Control btnCerrar.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents btnCerrar As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''Control txtBuscar.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents txtBuscar As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''Control btnConsultar.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents btnConsultar As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''Control lblMensaje.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
     Protected WithEvents lblMensaje As Global.System.Web.UI.WebControls.Label
 
+    '''<summary>
+    '''Control gvProveedores.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents gvProveedores As Global.System.Web.UI.WebControls.GridView
 End Class

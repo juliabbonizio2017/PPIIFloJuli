@@ -94,7 +94,12 @@
   <ItemGroup>
     <Content Include="Clientes.aspx" />
     <Content Include="Inicio.aspx" />
+    <Content Include="NuevaCompra.aspx" />
+    <Content Include="NuevaVenta.aspx" />
+    <Content Include="Productos.aspx" />
     <Content Include="Proveedores.aspx" />
+    <Content Include="RegistrosCompras.aspx" />
+    <Content Include="RegistrosVentas.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -103,7 +108,7 @@
     </Compile>
     <Compile Include="Clientes.aspx.vb">
       <DependentUpon>Clientes.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Inicio.aspx.designer.vb">
       <DependentUpon>Inicio.aspx</DependentUpon>
@@ -131,12 +136,47 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="NuevaCompra.aspx.designer.vb">
+      <DependentUpon>NuevaCompra.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NuevaCompra.aspx.vb">
+      <DependentUpon>NuevaCompra.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="NuevaVenta.aspx.designer.vb">
+      <DependentUpon>NuevaVenta.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NuevaVenta.aspx.vb">
+      <DependentUpon>NuevaVenta.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Productos.aspx.designer.vb">
+      <DependentUpon>Productos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Productos.aspx.vb">
+      <DependentUpon>Productos.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Proveedores.aspx.designer.vb">
       <DependentUpon>Proveedores.aspx</DependentUpon>
     </Compile>
     <Compile Include="Proveedores.aspx.vb">
       <DependentUpon>Proveedores.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="RegistrosCompras.aspx.designer.vb">
+      <DependentUpon>RegistrosCompras.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrosCompras.aspx.vb">
+      <DependentUpon>RegistrosCompras.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="RegistrosVentas.aspx.designer.vb">
+      <DependentUpon>RegistrosVentas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrosVentas.aspx.vb">
+      <DependentUpon>RegistrosVentas.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Site.Master.designer.vb">
       <DependentUpon>Site.Master</DependentUpon>

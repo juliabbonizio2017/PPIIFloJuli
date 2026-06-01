@@ -3,100 +3,186 @@
 <!DOCTYPE html>
 <html lang="es">
 <head runat="server">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Tigre Insumos</title>
-
+    <link rel="shortcut icon" href="Imagenes/logo.png" type="image/x-icon"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         body {
-            background-color: #000;
+            background-color: #FFFFFF;
             color: white;
         }
         .navbar-custom {
             background-color: #ff4d00;
         }
         .nav-link {
-            color: white !important;
+            color: #FFA43B;
         }
         .footer {
-            background-color: #000;
+            background-color: #Ff4f00;
             padding: 20px 0;
             color: white;
+          margin-top:30px;
         }
         .footer a {
             color: #ff4d00;
             text-decoration: none;
+            padding-left:30px;
         }
         .header-image {
             background: url('tractor.jpg') no-repeat center center;
             background-size: cover;
             height: 250px;
         }
+        .navbar-custom {
+            background-color: #FFA43B; /* color de fondo del menu */
+        }
+
+        .titulo-navbar{
+            color:#FFA43B;
+
+        }
+        .navbar-custom .nav-link {
+            color: white; /* color del texto */
+            font-size: 18px;
+            font-family: 'Poppins', sans-serif;
+            margin-right: 15px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #000000 !important;
+            transform: scale(1.05);
+
+        }
+       
     </style>
 </head>
 
 <body>
     <form id="form1" runat="server">
         <!-- NAVBAR SUPERIOR -->
-        <nav class="navbar navbar-expand-lg navbar-custom">
-            <div class="container-fluid">
-                <a class="navbar-brand text-white fw-bold" href="#">TIGRE INSUMOS</a>
-                <div class="d-flex align-items-center">
-                    <span class="text-white me-3">Admin</span>
-                    <a href="#" class="btn btn-outline-light btn-sm">Salir</a>
-                </div>
-            </div>
-        </nav>
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top" style="background-color:#000000;">
+    <div class="container-fluid">
+        
+        <a class="navbar-brand fs-4 fw-bold d-flex align-items-center titulo-navbar" href="#"  >
+            <img src="imagenes/logo.png" alt="Logo" width="50" height="30" class="me-2">
+            TIGRE INSUMOS
+        </a>
 
-        <!-- MENU NEGRO -->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container-fluid">
-                <div class="navbar-nav">
-                    <a class="nav-link" href="#">Cuentas Corrientes</a>
-                    <a class="nav-link" href="clientes.aspx">Clientes</a>
-                    <a class="nav-link" href="#">Configuración</a>
-                    <a class="nav-link active bg-danger rounded px-3" href="inicio.aspx">Dashboard</a>
-                    <a class="nav-link" href="#">Dólar</a>
-                    <a class="nav-link" href="#">Inventario</a>
-                    <a class="nav-link" href="Proveedores.aspx">Proveedores</a>
-                </div>
+        <div class="d-flex align-items-center">
+            <a href="#" class="btn btn-outline-light btn-sm">Salir</a>
+        </div>
+
+    </div>
+</nav>
+
+    <!-- MENU O BARRA DE NAVEGACION -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+       
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Lista desordenada del menu -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- Define cada opcion o elemento del menu -->
+                
+                    <li class="nav-item ">
+                        <!-- Define como boton de enlace a cada opcion para que lo dirija a una pagina .aspx de destino -->
+                        <a class="nav-link fs-6 fw-bold" href="Inicio.aspx">Nosotros</a>  
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fs-6 fw-bold" href="clientes.aspx">Clientes</a>                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fs-6 fw-bold " href="NuevaVenta.aspx">Ventas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fs-6 fw-bold" href="Proveedores.aspx">Proveedores</a>
+                    </li>
+                   <li class="nav-item">
+                       <a class="nav-link fs-6 fw-bold " href="NuevaCompra.aspx">Compras</a>
+                   </li>
+                   <li class="nav-item">
+                       <a class="nav-link fs-6 fw-bold" href="Productos.aspx">Inventario</a>
+                   </li>
+                   <li class="nav-item">
+                       <a class="nav-link fs-6 fw-bold" href="#">Cuentas Corrientes</a>
+                   </li>
+
+                   <li class="nav-item">
+                       <a class="nav-link fs-6 fw-bold" href="#">Logout</a>
+                   </li>
+                   
+                </ul>
             </div>
-        </nav>
+        </div>
+
+
+    </nav>
+
 
         <!-- CONTENIDO -->
         <div class="container my-0">
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </div>
+<!-- FOOTER PRINCIPAL -->
+<footer class="footer mt-auto py-2" style="background-color:#ff4f00;">
+    <div class="container">
+        <div class="row align-items-center">
 
-        <!-- FOOTER -->
-        <footer class="footer mt-auto">
-            <div class="container text-center text-md-start">
-                <div class="row">
-                    <div class="col-md-3">
-                        <h5 class="text-warning">Tigre Insumos</h5>
-                        <p>Comercialización de insumos agropecuarios y asesoramiento agronómico especializado.</p>
-                    </div>
-                    <div class="col-md-3">
-                        <h5 class="text-warning">Contacto</h5>
-                        <p>📞 +54 358 4123456<br />
-                           ✉️ contacto@tigreinsumos.com.ar</p>
-                    </div>
-                    <div class="col-md-3">
-                        <h5 class="text-warning">Ubicación</h5>
-                        <p>📍 Ruta 9 Km 678, Río Cuarto<br />Córdoba, Argentina</p>
-                    </div>
-                    <div class="col-md-3">
-                        <h5 class="text-warning">Horarios</h5>
-                        <p>Lun a Vie: 8:00 - 18:00hs<br />
-                           WhatsApp: +54 9 358 4567890</p>
-                    </div>
-                </div>
+            <!-- CONTACTO -->
+            <div class="col-md-4 mb-2 mb-md-0">
+                <h6 class="text-warning fw-bold mb-1">Contacto</h6>
+                
+                <small class="text-white d-flex align-items-center mb-1">
+                    <i class="bi bi-telephone-fill me-2"></i> +54 9 3467 413691
+                </small>
+
+                <small class="text-white d-flex align-items-center">
+                    <i class="bi bi-envelope-fill me-2"></i> imanolprotti@hotmail.com
+                </small>
             </div>
-        </footer>
 
+            <!-- UBICACIÓN -->
+            <div class="col-md-4 mb-2 mb-md-0">
+                <h6 class="text-warning fw-bold mb-1">Ubicación</h6>
+                
+                <small class="text-white d-flex align-items-center mb-1">
+                    <i class="bi bi-geo-alt-fill me-2"></i> Estanislao López 542, Arteaga
+                </small>
+
+                <small class="text-white">
+                    Santa Fe, Argentina
+                </small>
+            </div>
+
+            <!-- HORARIOS -->
+            <div class="col-md-4">
+                <h6 class="text-warning fw-bold mb-1">Horarios</h6>
+                
+                <small class="text-white d-flex align-items-center mb-1">
+                    <i class="bi bi-clock-fill me-2"></i> Lun a Vie: 8:00 - 18:00hs
+                </small>
+
+                <small class="text-white d-flex align-items-center">
+                    <i class="bi bi-whatsapp me-2"></i> WhatsApp: +54 9 3467 413691
+                </small>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<!-- FOOTER SECUNDARIO -->
+<footer class="bg-dark text-white mt-auto py-2">
+    <div class="container ps-3">
+        <small>© 2026 Sistema de Gestión Tigre Insumos. <span style= "font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.9px;
+    font-size: 0.8rem; color:#9fae6c; padding-bottom:revert"> Innova Mundo Soluciones Informáticas </span> - Todos los derechos reservados.</small>
+    </div>
+</footer>
         <!-- Bootstrap JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </form>
