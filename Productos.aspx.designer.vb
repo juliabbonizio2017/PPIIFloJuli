@@ -140,15 +140,6 @@ Partial Public Class Productos
     Protected WithEvents btnConsultar As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
-    '''Control lblMensaje.
-    '''</summary>
-    '''<remarks>
-    '''Campo generado automáticamente.
-    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-    '''</remarks>
-    Protected WithEvents lblMensaje As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
     '''Control gvProductos.
     '''</summary>
     '''<remarks>
@@ -156,4 +147,13 @@ Partial Public Class Productos
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
     Protected WithEvents gvProductos As Global.System.Web.UI.WebControls.GridView
+
+    '''<summary>
+    '''Control btnReactivarProducto.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents btnReactivarProducto As Global.System.Web.UI.WebControls.Button
 End Class

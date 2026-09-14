@@ -93,13 +93,22 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Clientes.aspx" />
+    <Content Include="ClientesInactivos.aspx" />
+    <Content Include="CuentasCorrientesClientes.aspx" />
+    <Content Include="CuentasCorrientesProveedores.aspx" />
     <Content Include="Inicio.aspx" />
+    <Content Include="Login.aspx" />
     <Content Include="NuevaCompra.aspx" />
     <Content Include="NuevaVenta.aspx" />
+    <Content Include="PaginaInicio.aspx" />
     <Content Include="Productos.aspx" />
+    <Content Include="ProductosInactivos.aspx" />
     <Content Include="Proveedores.aspx" />
+    <Content Include="ProveedoresInactivos.aspx" />
     <Content Include="RegistrosCompras.aspx" />
     <Content Include="RegistrosVentas.aspx" />
+    <Content Include="ReportesCompras.aspx" />
+    <Content Include="ReportesVentas.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -110,11 +119,39 @@
       <DependentUpon>Clientes.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="ClientesInactivos.aspx.designer.vb">
+      <DependentUpon>ClientesInactivos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ClientesInactivos.aspx.vb">
+      <DependentUpon>ClientesInactivos.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="CuentasCorrientesClientes.aspx.designer.vb">
+      <DependentUpon>CuentasCorrientesClientes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CuentasCorrientesClientes.aspx.vb">
+      <DependentUpon>CuentasCorrientesClientes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CuentasCorrientesProveedores.aspx.designer.vb">
+      <DependentUpon>CuentasCorrientesProveedores.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CuentasCorrientesProveedores.aspx.vb">
+      <DependentUpon>CuentasCorrientesProveedores.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Inicio.aspx.designer.vb">
       <DependentUpon>Inicio.aspx</DependentUpon>
     </Compile>
     <Compile Include="Inicio.aspx.vb">
       <DependentUpon>Inicio.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
@@ -150,6 +187,13 @@
       <DependentUpon>NuevaVenta.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="PaginaInicio.aspx.designer.vb">
+      <DependentUpon>PaginaInicio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PaginaInicio.aspx.vb">
+      <DependentUpon>PaginaInicio.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Productos.aspx.designer.vb">
       <DependentUpon>Productos.aspx</DependentUpon>
     </Compile>
@@ -157,11 +201,25 @@
       <DependentUpon>Productos.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="ProductosInactivos.aspx.designer.vb">
+      <DependentUpon>ProductosInactivos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProductosInactivos.aspx.vb">
+      <DependentUpon>ProductosInactivos.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Proveedores.aspx.designer.vb">
       <DependentUpon>Proveedores.aspx</DependentUpon>
     </Compile>
     <Compile Include="Proveedores.aspx.vb">
       <DependentUpon>Proveedores.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProveedoresInactivos.aspx.designer.vb">
+      <DependentUpon>ProveedoresInactivos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProveedoresInactivos.aspx.vb">
+      <DependentUpon>ProveedoresInactivos.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="RegistrosCompras.aspx.designer.vb">
@@ -176,6 +234,20 @@
     </Compile>
     <Compile Include="RegistrosVentas.aspx.vb">
       <DependentUpon>RegistrosVentas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ReportesCompras.aspx.designer.vb">
+      <DependentUpon>ReportesCompras.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ReportesCompras.aspx.vb">
+      <DependentUpon>ReportesCompras.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ReportesVentas.aspx.designer.vb">
+      <DependentUpon>ReportesVentas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ReportesVentas.aspx.vb">
+      <DependentUpon>ReportesVentas.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Site.Master.designer.vb">

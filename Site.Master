@@ -12,28 +12,110 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
         body {
             background-color: #FFFFFF;
             color: white;
         }
-        .navbar-custom {
-            background-color: #ff4d00;
-        }
+.navbar-custom{
+
+    background-color:#FFA43B;
+
+    min-height:72px;
+
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+
+}
         .nav-link {
             color: #FFA43B;
         }
-        .footer {
-            background-color: #Ff4f00;
-            padding: 20px 0;
-            color: white;
-          margin-top:30px;
-        }
-        .footer a {
-            color: #ff4d00;
-            text-decoration: none;
-            padding-left:30px;
-        }
+/* ==========================================
+   FOOTER CORPORATIVO TIGRE INSUMOS
+========================================== */
+
+.footer-principal{
+    background:linear-gradient(
+        90deg,
+        #ff4f00 0%,
+        #ff7b00 100%
+    );
+
+
+    padding:30px 0 25px 0;
+
+    border-top:4px solid #000000;
+
+    box-shadow:0 -5px 20px rgba(0,0,0,.15);
+
+    font-family:'Poppins',sans-serif;
+ 
+
+    margin-top:0 !important;
+
+
+}
+
+.footer-principal h5{
+    color:#fff3cd;
+    font-weight:700;
+    font-size:1.15rem;
+    margin-bottom:12px;
+    letter-spacing:.5px;
+}
+
+.footer-principal .footer-info{
+    color:white;
+    font-size:.95rem;
+    font-weight:500;
+    line-height:1.8;
+}
+
+.footer-principal i{
+    color:#fff3cd;
+    font-size:1rem;
+}
+
+.footer-principal .footer-box{
+    transition:.3s ease;
+}
+
+.footer-principal .footer-box:hover{
+    transform:translateY(-3px);
+}
+
+/* FOOTER SECUNDARIO */
+
+.footer-secundario{
+    background:#111111;
+    color:white;
+
+    font-family:'Poppins',sans-serif;
+
+    padding:12px 0;
+
+    border-top:2px solid #ff4f00;
+    margin-top:0 !important;
+}
+
+.footer-secundario small{
+    font-size:.9rem;
+    letter-spacing:.3px;
+}
+
+.footer-brand{
+    font-family:'Bebas Neue',sans-serif;
+
+    color:#9fae6c;
+
+    letter-spacing:1px;
+
+    font-size:1rem;
+}
+
         .header-image {
             background: url('tractor.jpg') no-repeat center center;
             background-size: cover;
@@ -41,147 +123,487 @@
         }
         .navbar-custom {
             background-color: #FFA43B; /* color de fondo del menu */
+                box-shadow:0 2px 15px rgba(0,0,0,.15);
         }
 
         .titulo-navbar{
             color:#FFA43B;
 
         }
-        .navbar-custom .nav-link {
-            color: white; /* color del texto */
-            font-size: 18px;
-            font-family: 'Poppins', sans-serif;
-            margin-right: 15px;
-        }
+        .navbar-nav .nav-item{
+    margin-left:5px;
+    margin-right:5px;
+}
+.navbar-custom .nav-link{
 
-        .navbar-custom .nav-link:hover {
-            color: #000000 !important;
-            transform: scale(1.05);
+    color:white;
 
-        }
-       
+    font-size:1.22rem;
+
+    font-weight:700;
+
+    font-family:'Poppins',sans-serif;
+
+    padding:15px 24px !important;
+
+    border-radius:10px;
+
+    letter-spacing:.3px;
+
+    transition:all .30s ease;
+
+}
+
+.navbar-custom .nav-link:hover{
+
+    color:#111111 !important;
+
+    background:rgba(255,255,255,.28);
+
+    transform:translateY(-3px);
+
+    box-shadow:0 6px 18px rgba(0,0,0,.15);
+
+}
+.dropdown-menu{
+    border:none;
+    border-radius:14px;
+    min-width:280px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.dropdown-menu{
+    animation:fadeMenu .25s ease;
+}
+
+@keyframes fadeMenu{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.dropdown-item{
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:1.08rem;
+
+    font-weight:600;
+
+    padding:15px 22px;
+
+    transition:all .25s ease;
+
+}
+
+.dropdown-item:hover{
+    background:#ff4f00;
+    color:white;
+    padding-left:25px;
+}
+.navbar-custom{
+    box-shadow:0 3px 15px rgba(0,0,0,.15);
+}
+
+.navbar-toggler{
+    border:none;
+}
+
+.nav-link.dropdown-toggle::after{
+    margin-left:8px;
+    transform:scale(1.25);
+}
+
+.navbar-custom .nav-link.active{
+    background:white;
+    color:#ff4f00 !important;
+    border-radius:8px;
+}
+main{
+
+    padding:0 !important;
+
+    margin:0 !important;
+
+}
+
     </style>
 </head>
 
 <body>
-    <form id="form1" runat="server">
+    <form id="form1" runat="server" class="d-flex flex-column min-vh-100">
         <!-- NAVBAR SUPERIOR -->
 <nav class="navbar navbar-expand-lg navbar-custom sticky-top" style="background-color:#000000;">
     <div class="container-fluid">
         
-        <a class="navbar-brand fs-4 fw-bold d-flex align-items-center titulo-navbar" href="#"  >
-            <img src="imagenes/logo.png" alt="Logo" width="50" height="30" class="me-2">
+        <a class="navbar-brand fs-2 fw-bold d-flex align-items-center titulo-navbar" href="#"  >
+            <img src="imagenes/logo.png" alt="Logo" width="65" height="40" class="me-2">
             TIGRE INSUMOS
         </a>
 
         <div class="d-flex align-items-center">
-            <a href="#" class="btn btn-outline-light btn-sm">Salir</a>
+            <a href="PaginaInicio.aspx"
+   class="btn btn-outline-warning px-4 fw-bold">
+    <i class="bi bi-box-arrow-right"></i>
+    Salir
+</a>
         </div>
 
     </div>
 </nav>
 
     <!-- MENU O BARRA DE NAVEGACION -->
-    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
-        <div class="container">
-       
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <!-- Lista desordenada del menu -->
-                <ul class="navbar-nav ms-auto">
-                    <!-- Define cada opcion o elemento del menu -->
-                
-                    <li class="nav-item ">
-                        <!-- Define como boton de enlace a cada opcion para que lo dirija a una pagina .aspx de destino -->
-                        <a class="nav-link fs-6 fw-bold" href="Inicio.aspx">Nosotros</a>  
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-6 fw-bold" href="clientes.aspx">Clientes</a>                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-6 fw-bold " href="NuevaVenta.aspx">Ventas</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-6 fw-bold" href="Proveedores.aspx">Proveedores</a>
-                    </li>
-                   <li class="nav-item">
-                       <a class="nav-link fs-6 fw-bold " href="NuevaCompra.aspx">Compras</a>
-                   </li>
-                   <li class="nav-item">
-                       <a class="nav-link fs-6 fw-bold" href="Productos.aspx">Inventario</a>
-                   </li>
-                   <li class="nav-item">
-                       <a class="nav-link fs-6 fw-bold" href="#">Cuentas Corrientes</a>
-                   </li>
+<!-- MENU O BARRA DE NAVEGACION -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
 
-                   <li class="nav-item">
-                       <a class="nav-link fs-6 fw-bold" href="#">Logout</a>
-                   </li>
-                   
-                </ul>
-            </div>
+    <div class="container">
+
+        <!-- BOTON RESPONSIVE -->
+        <button class="navbar-toggler bg-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <!-- NOSOTROS -->
+                <li class="nav-item">
+                    <a class="nav-link  fw-bold"
+                       href="Inicio.aspx">
+                        Nosotros
+                    </a>
+                </li>
+
+                <!-- CLIENTES -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle fw-bold"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+
+                        Clientes
+
+                    </a>
+
+                    <ul class="dropdown-menu shadow border-0">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="Clientes.aspx">
+                                Administración de Clientes
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="ClientesInactivos.aspx">
+                                Clientes Inactivos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="CuentasCorrientesClientes.aspx">
+                                Cuenta Corriente
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- VENTAS -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle  fw-bold"
+                       href="#"
+                         role="button"
+                        data-bs-toggle="dropdown">
+                        Ventas
+                    </a>
+                    <ul class="dropdown-menu shadow border-0">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="NuevaVenta.aspx">
+                                Administración de Ventas
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="ReportesVentas.aspx">
+                                Reportes Ventas
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+
+                <!-- PROVEEDORES -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle  fw-bold"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+
+                        Proveedores
+
+                    </a>
+
+                    <ul class="dropdown-menu shadow border-0">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="Proveedores.aspx">
+                                Administración de Proveedores
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="ProveedoresInactivos.aspx">
+                                Proveedores Inactivos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="CuentasCorrientesProveedores.aspx">
+                                Cuenta Corriente
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- COMPRAS -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle  fw-bold"
+                       href="#"
+                         role="button"
+                        data-bs-toggle="dropdown">
+                        Compras
+                    </a>
+                    <ul class="dropdown-menu shadow border-0">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="NuevaCompra.aspx">
+                                Administración de Compras
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="ReportesCompras.aspx">
+                                Reportes Compras
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+
+
+                <!-- INVENTARIO -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle  fw-bold"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+
+                        Inventario
+
+                    </a>
+
+                    <ul class="dropdown-menu shadow border-0">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="Productos.aspx">
+                                Administración de Productos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="ProductosInactivos.aspx">
+                                Productos Inactivos
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+
+
+                <!-- LOGOUT -->
+                <li class="nav-item">
+                    <a class="nav-link  fw-bold"
+                       href="PaginaInicio.aspx">
+                        Login
+                    </a>
+                </li>
+
+            </ul>
+
         </div>
 
+    </div>
 
-    </nav>
+</nav>
+
 
 
         <!-- CONTENIDO -->
-        <div class="container my-0">
+<main class="flex-grow-1 p-0">
+        <div class="container-fluid p-0 m-0">
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </div>
+</main>
+
+
+
+
 <!-- FOOTER PRINCIPAL -->
-<footer class="footer mt-auto py-2" style="background-color:#ff4f00;">
+<footer class="footer-principal mt-auto">
+
     <div class="container">
-        <div class="row align-items-center">
+
+        <div class="row g-4">
 
             <!-- CONTACTO -->
-            <div class="col-md-4 mb-2 mb-md-0">
-                <h6 class="text-warning fw-bold mb-1">Contacto</h6>
-                
-                <small class="text-white d-flex align-items-center mb-1">
-                    <i class="bi bi-telephone-fill me-2"></i> +54 9 3467 413691
-                </small>
+            <div class="col-lg-4 col-md-6">
 
-                <small class="text-white d-flex align-items-center">
-                    <i class="bi bi-envelope-fill me-2"></i> imanolprotti@hotmail.com
-                </small>
+                <div class="footer-box">
+
+                    <h5>
+                        <i class="bi bi-person-lines-fill me-2"></i>
+                        Contacto
+                    </h5>
+
+                    <div class="footer-info">
+
+                        <div>
+                            <i class="bi bi-telephone-fill me-2"></i>
+                            +54 9 3467 413691
+                        </div>
+
+                        <div>
+                            <i class="bi bi-envelope-fill me-2"></i>
+                            imanolprotti@hotmail.com
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <!-- UBICACIÓN -->
-            <div class="col-md-4 mb-2 mb-md-0">
-                <h6 class="text-warning fw-bold mb-1">Ubicación</h6>
-                
-                <small class="text-white d-flex align-items-center mb-1">
-                    <i class="bi bi-geo-alt-fill me-2"></i> Estanislao López 542, Arteaga
-                </small>
+            <!-- UBICACION -->
+            <div class="col-lg-4 col-md-6">
 
-                <small class="text-white">
-                    Santa Fe, Argentina
-                </small>
+                <div class="footer-box">
+
+                    <h5>
+                        <i class="bi bi-geo-alt-fill me-2"></i>
+                        Ubicación
+                    </h5>
+
+                    <div class="footer-info">
+
+                        <div>
+                            Estanislao López 542
+                        </div>
+
+                        <div>
+                            Arteaga, Santa Fe
+                        </div>
+
+                        <div>
+                            Argentina
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
             <!-- HORARIOS -->
-            <div class="col-md-4">
-                <h6 class="text-warning fw-bold mb-1">Horarios</h6>
-                
-                <small class="text-white d-flex align-items-center mb-1">
-                    <i class="bi bi-clock-fill me-2"></i> Lun a Vie: 8:00 - 18:00hs
-                </small>
+            <div class="col-lg-4 col-md-12">
 
-                <small class="text-white d-flex align-items-center">
-                    <i class="bi bi-whatsapp me-2"></i> WhatsApp: +54 9 3467 413691
-                </small>
+                <div class="footer-box">
+
+                    <h5>
+                        <i class="bi bi-clock-fill me-2"></i>
+                        Horarios
+                    </h5>
+
+                    <div class="footer-info">
+
+                        <div>
+                            Lun a Vie: 08:00 a 18:00 hs
+                        </div>
+
+                        <div>
+                            <i class="bi bi-whatsapp me-2"></i>
+                            WhatsApp:
+                            +54 9 3467 413691
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
+
     </div>
+
 </footer>
 
 <!-- FOOTER SECUNDARIO -->
-<footer class="bg-dark text-white mt-auto py-2">
-    <div class="container ps-3">
-        <small>© 2026 Sistema de Gestión Tigre Insumos. <span style= "font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.9px;
-    font-size: 0.8rem; color:#9fae6c; padding-bottom:revert"> Innova Mundo Soluciones Informáticas </span> - Todos los derechos reservados.</small>
+<footer class="footer-secundario">
+
+    <div class="container text-center">
+
+        <small>
+
+            © 2026 Sistema de Gestión Tigre Insumos
+
+            <span class="footer-brand">
+                | INNOVA MUNDO SOLUCIONES INFORMÁTICAS
+            </span>
+
+            | Todos los derechos reservados.
+
+        </small>
+
     </div>
+
 </footer>
         <!-- Bootstrap JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

@@ -131,15 +131,6 @@ Partial Public Class Proveedores
     Protected WithEvents btnConsultar As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
-    '''Control lblMensaje.
-    '''</summary>
-    '''<remarks>
-    '''Campo generado automáticamente.
-    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-    '''</remarks>
-    Protected WithEvents lblMensaje As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
     '''Control gvProveedores.
     '''</summary>
     '''<remarks>
@@ -147,4 +138,13 @@ Partial Public Class Proveedores
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
     Protected WithEvents gvProveedores As Global.System.Web.UI.WebControls.GridView
+
+    '''<summary>
+    '''Control btnReactivarProveedor.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents btnReactivarProveedor As Global.System.Web.UI.WebControls.Button
 End Class

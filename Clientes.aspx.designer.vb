@@ -41,13 +41,13 @@ Partial Public Class Clientes
     Protected WithEvents txtTelefono As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''Control txtDNI.
+    '''Control txtCuit.
     '''</summary>
     '''<remarks>
     '''Campo generado automáticamente.
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
-    Protected WithEvents txtDNI As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtCuit As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''Control ddlLocalidad.
@@ -75,15 +75,6 @@ Partial Public Class Clientes
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
     Protected WithEvents ddlCondIva As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''Control txtCuit.
-    '''</summary>
-    '''<remarks>
-    '''Campo generado automáticamente.
-    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-    '''</remarks>
-    Protected WithEvents txtCuit As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''Control txtIdCliente.
@@ -140,15 +131,6 @@ Partial Public Class Clientes
     Protected WithEvents btnConsultar As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
-    '''Control lblMensaje.
-    '''</summary>
-    '''<remarks>
-    '''Campo generado automáticamente.
-    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-    '''</remarks>
-    Protected WithEvents lblMensaje As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
     '''Control gvClientes.
     '''</summary>
     '''<remarks>
@@ -156,4 +138,13 @@ Partial Public Class Clientes
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
     Protected WithEvents gvClientes As Global.System.Web.UI.WebControls.GridView
+
+    '''<summary>
+    '''Control btnReactivarClientes.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents btnReactivarClientes As Global.System.Web.UI.WebControls.Button
 End Class

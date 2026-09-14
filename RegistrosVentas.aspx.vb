@@ -1,15 +1,32 @@
 ﻿
 Imports System.Data
 Imports System.Data.SqlClient
-
+Imports System.Globalization
 Public Class RegistrosVentas
     Inherits System.Web.UI.Page
+    Private IdRubroProducto As Integer = 0
 
+    Private IVAProducto As Decimal = 0D
     Dim conexion As String = "Data Source=DESKTOP-9ACFPBO\SQLEXPRESS03;Initial Catalog=BDTIGREINSUMOS;Integrated Security=True"
+    Private Property IndiceEdicion As Integer
+        Get
+            If ViewState("IndiceEdicion") Is Nothing Then
+                Return -1
+            End If
+            Return Convert.ToInt32(ViewState("IndiceEdicion"))
+        End Get
+        Set(value As Integer)
+            ViewState("IndiceEdicion") = value
+        End Set
+    End Property
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 
         If Not IsPostBack Then
+
+            lblMensaje.Text = ""
+
+            lblMensaje.CssClass = "alert d-none"
 
             txtFechaVenta.Text = Date.Now.ToString("yyyy-MM-dd")
 
@@ -19,14 +36,14 @@ Public Class RegistrosVentas
             CrearTablaDetalle()
             MostrarDetalle()
 
-            CargarVentas()
+            CargarVentas("")
 
         End If
 
     End Sub
 
     '====================================================
-    ' CREAR TABLA TEMPORAL DETALLE
+    ' CREAR TABLA TEMPORAL DETALLE de memoria, va guardando los productos agregados antes de grabar o guardar la venta definitivamente en SQL, carrito de compras temporal
     '====================================================
     Sub CrearTablaDetalle()
 
@@ -42,8 +59,9 @@ Public Class RegistrosVentas
         dt.Columns.Add("IdProducto")
         dt.Columns.Add("Nombre")
 
-        dt.Columns.Add("Cantidad", GetType(Decimal))
+        dt.Columns.Add("Cantidad", GetType(Integer))
         dt.Columns.Add("PrecioUnitarioVenta", GetType(Decimal))
+        dt.Columns.Add("ImpuestoIVA", GetType(Decimal))
         dt.Columns.Add("Subtotal", GetType(Decimal))
 
         Session("DetalleVenta") = dt
@@ -57,9 +75,11 @@ Public Class RegistrosVentas
 
         Using con As New SqlConnection(conexion)
 
-            Dim sql As String = "SELECT IdCliente, RazonSocial 
-                                 FROM T_CLIENTES
-                                 ORDER BY RazonSocial"
+            Dim sql As String = "SELECT IdCliente,
+       RazonSocial
+FROM T_CLIENTES
+WHERE Estado = 1
+ORDER BY RazonSocial"
 
             Dim da As New SqlDataAdapter(sql, con)
 
@@ -72,6 +92,8 @@ Public Class RegistrosVentas
             ddlCliente.DataValueField = "IdCliente"
             ddlCliente.DataBind()
 
+            ddlCliente.Items.Insert(0, New ListItem("Seleccione Cliente", "0"))
+
         End Using
 
     End Sub
@@ -83,12 +105,14 @@ Public Class RegistrosVentas
 
         Using con As New SqlConnection(conexion)
 
-            Dim sql As String = "SELECT IdProducto,
-                                        Nombre,
-                                        PrecioUnitarioVenta,
-                                        Stock
-                                 FROM T_PRODUCTOS
-                                 ORDER BY Nombre"
+            Dim sql As String = "SELECT
+IdProducto,
+Nombre,
+PrecioUnitarioVenta,
+Stock
+FROM T_PRODUCTOS
+WHERE Estado = 1
+ORDER BY Nombre"
 
             Dim da As New SqlDataAdapter(sql, con)
 
@@ -101,7 +125,172 @@ Public Class RegistrosVentas
             ddlProductos.DataValueField = "IdProducto"
             ddlProductos.DataBind()
 
+            ddlProductos.Items.Insert(0, New ListItem("Seleccione Producto", "0"))
         End Using
+
+    End Sub
+
+
+
+    '====================================================
+    ' AUTOCOMPLETAR PRECIO AL SELECCIONAR PRODUCTO
+    '====================================================
+    Protected Sub ddlProductos_SelectedIndexChanged(
+    sender As Object,
+    e As EventArgs) Handles ddlProductos.SelectedIndexChanged
+
+        If ddlProductos.SelectedIndex <= 0 Then
+
+            txtPrecioUnitarioVenta.Text = ""
+
+            Exit Sub
+
+        End If
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String =
+            "SELECT
+
+P.PrecioUnitarioVenta,
+P.IdRubro,
+R.Rubro,
+R.ImpuestoIVA
+
+FROM T_PRODUCTOS P
+
+INNER JOIN T_RUBROS R
+ON P.IdRubro=R.IdRubro
+
+WHERE
+P.IdProducto=@IdProducto
+AND P.Estado=1"
+
+            Dim cmd As New SqlCommand(sql, con)
+
+            cmd.Parameters.Add(
+            "@IdProducto",
+            SqlDbType.BigInt).Value =
+            Convert.ToInt64(
+                ddlProductos.SelectedValue)
+
+            con.Open()
+
+            Dim dr As SqlDataReader =
+cmd.ExecuteReader()
+
+            If dr.Read() Then
+
+                Dim precio As Decimal =
+        Convert.ToDecimal(dr("PrecioUnitarioVenta"))
+
+                txtPrecioUnitarioVenta.Text =
+        precio.ToString(
+        "0.00",
+        CultureInfo.InvariantCulture)
+
+                IdRubroProducto =
+        Convert.ToInt32(dr("IdRubro"))
+
+                IVAProducto =
+        Convert.ToDecimal(dr("ImpuestoIVA"))
+
+                Dim nombreRubro As String =
+dr("Rubro").ToString()
+
+                fertil.Value = nombreRubro
+
+                'CalcularIVAProducto(nombreRubro)
+
+            Else
+
+                txtPrecioUnitarioVenta.Text = ""
+
+                txtImpuestos.Text = "0.00"
+
+            End If
+
+            dr.Close()
+
+        End Using
+
+    End Sub
+
+    Private Sub CalcularIVA21Producto(rubro As String)
+
+        txtImpuestos.Text = "0.00"
+
+        If ddlFacturacion.SelectedIndex <= 0 Then
+            Exit Sub
+        End If
+
+        Dim comprobante As String =
+        ddlFacturacion.SelectedItem.Text.Trim()
+
+        If comprobante = "Remito" Then
+
+            txtImpuestos.Text = "0.00"
+
+            Exit Sub
+
+        End If
+
+
+        If rubro.ToUpper() <> "FERTILIZANTES" Then
+
+            txtIVA.Text = (txtCantidadVendida.Text * CDbl(txtPrecioUnitarioVenta.Text.Replace(".", ",")) * 21) / 100
+
+
+            txtImpuestos.Text =
+IVAProducto.ToString(
+"10.50",
+CultureInfo.GetCultureInfo("es-AR"))
+
+        Else
+
+            txtImpuestos.Text = "0.00"
+
+            'lblIvaFertilizantes.Text = "0.00"
+        End If
+
+    End Sub
+
+    Private Sub CalcularIVAProducto(rubro As String)
+
+        txtImpuestos.Text = "0.00"
+
+        If ddlFacturacion.SelectedIndex <= 0 Then
+            Exit Sub
+        End If
+
+        Dim comprobante As String =
+        ddlFacturacion.SelectedItem.Text.Trim()
+
+        If comprobante = "Remito" Then
+
+            txtImpuestos.Text = "0.00"
+
+            Exit Sub
+
+        End If
+
+
+        If rubro.ToUpper() = "FERTILIZANTES" Then
+
+            lblIvaFertilizantes.Text = (txtCantidadVendida.Text * CDbl(txtPrecioUnitarioVenta.Text.Replace(".", ",")) * 10.5) / 100
+
+
+            txtImpuestos.Text =
+IVAProducto.ToString(
+"10.50",
+CultureInfo.GetCultureInfo("es-AR"))
+
+        Else
+
+            txtImpuestos.Text = "0.00"
+
+            lblIvaFertilizantes.Text = "0.00"
+        End If
 
     End Sub
 
@@ -122,12 +311,34 @@ Public Class RegistrosVentas
 
     Sub CalcularSubtotal()
 
-        If txtCantidadVendida.Text <> "" And txtPrecioUnitarioVenta.Text <> "" Then
+        Dim cantidad As Integer
+        Dim precio As Decimal
+        Dim iva As Decimal
+        Dim subtotal As Decimal
 
-            Dim cantidad As Decimal = Convert.ToDecimal(txtCantidadVendida.Text)
-            Dim precio As Decimal = Convert.ToDecimal(txtPrecioUnitarioVenta.Text)
+        If Integer.TryParse(txtCantidadVendida.Text, cantidad) AndAlso
+       Decimal.TryParse(
+            txtPrecioUnitarioVenta.Text,
+            NumberStyles.Any,
+            CultureInfo.InvariantCulture,
+            precio) Then
 
-            txtSubtotal.Text = (cantidad * precio).ToString("0.00")
+            If iva > 0 Then
+
+                subtotal =
+            (((precio * iva) / 100D) + precio) * cantidad
+
+            Else
+
+                subtotal =
+            precio * cantidad
+
+            End If
+
+            txtSubtotal.Text =
+        Math.Round(subtotal, 2).ToString(
+        "0.00",
+        CultureInfo.InvariantCulture)
 
         Else
 
@@ -142,22 +353,69 @@ Public Class RegistrosVentas
     '====================================================
     Protected Sub btnAgregarVenta_Click(sender As Object, e As EventArgs) Handles btnAgregarVenta.Click
 
-        If txtIdNumero.Text = "" Then
+
+        If txtIdNumero.Text = "" Or txtCantidadVendida.Text = "" Or txtPrecioUnitarioVenta.Text = "" Or ddlProductos.SelectedValue = "0" Or ddlCliente.SelectedValue = "0" Or ddlTipoPago.SelectedValue = "" Or ddlFacturacion.SelectedValue = "" Then
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(),
+"msg",
+"Swal.fire({
+    icon: 'warning',
+    title: 'Atención',
+    text: 'Debe ingresar todos los datos obligatorios para registrar la venta',
+    background: '#f8f9fa',
+    color: '#333',
+    iconColor: '#ff4f00',
+    confirmButtonColor: '#ffa43b',
+    confirmButtonText: 'Aceptar',
+    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
             Exit Sub
         End If
 
-        If txtCantidadVendida.Text = "" Then
-            Exit Sub
-        End If
+        '===================================
+        ' VALIDAR PRODUCTO DUPLICADO
+        '===================================
+        Dim dt As DataTable =
+    CType(Session("DetalleVenta"), DataTable)
 
-        If txtPrecioUnitarioVenta.Text = "" Then
-            Exit Sub
-        End If
+        For Each fila As DataRow In dt.Rows
 
-        
+            If fila("IdProducto").ToString() =
+           ddlProductos.SelectedValue Then
+
+                ScriptManager.RegisterStartupScript(
+            Me,
+            Me.GetType(),
+            "productoDuplicado",
+            "
+            Swal.fire({
+                icon:'warning',
+                title:'Producto ya agregado',
+                text:'El producto seleccionado ya fue agregado a la venta.',
+                background:'#f8f9fa',
+                color:'#333',
+                iconColor:'#ff4f00',
+                confirmButtonColor:'#ffa43b'
+            });
+            ", True)
+
+                Exit Sub
+
+            End If
+
+        Next
 
         CalcularSubtotal()
-
+        CalcularIVAProducto(fertil.Value)
+        CalcularIVA21Producto(fertil.Value)
         '===================================
         ' VALIDAR STOCK
         '===================================
@@ -165,24 +423,79 @@ Public Class RegistrosVentas
 
             con.Open()
 
-            Dim sqlStock As String = "SELECT Stock
-                                      FROM T_PRODUCTOS
-                                      WHERE IdProducto=@IdProducto"
+            Dim sqlStock As String = "
+        SELECT Stock
+FROM T_PRODUCTOS
+WHERE IdProducto=@IdProducto
+AND Estado = 1"
 
             Dim cmdStock As New SqlCommand(sqlStock, con)
 
             cmdStock.Parameters.AddWithValue("@IdProducto", ddlProductos.SelectedValue)
 
-            Dim stockActual As Integer = Convert.ToInt32(cmdStock.ExecuteScalar())
+            Dim stockActual As Integer =
+        Convert.ToInt32(cmdStock.ExecuteScalar())
 
-            Dim cantidadVendida As Decimal = Convert.ToDecimal(txtCantidadVendida.Text)
+            Dim cantidadVendida As Integer =
+        Convert.ToInt32(txtCantidadVendida.Text)
 
+            Dim stockRestante As Integer =
+        stockActual - cantidadVendida
+
+            '========================================
+            ' NO PERMITIR VENDER MÁS DE LO DISPONIBLE
+            '========================================
             If cantidadVendida > stockActual Then
 
-                ScriptManager.RegisterStartupScript(Me, Me.GetType(),
-                "msg", "alert('Stock insuficiente');", True)
+                ScriptManager.RegisterStartupScript(Me,
+        Me.GetType(),
+        "sinstock",
+        "
+        Swal.fire({
+            icon: 'error',
+            title: 'Stock insuficiente',
+            html: 'El producto <b>" & ddlProductos.SelectedItem.Text & "</b> posee solamente <b>" & stockActual.ToString() & "</b> unidades disponibles.',
+            background: '#f8f9fa',
+            color: '#333',
+            confirmButtonColor: '#d33'
+        });
+        ", True)
 
                 Exit Sub
+
+            End If
+
+            '========================================
+            ' STOCK DEFICIENTE
+            '========================================
+            If stockRestante <= 10 Then
+
+                lblMensaje.Text = "<i class='bi bi-exclamation-triangle-fill me-2'></i>" &
+                  "Advertencia de Inventario: El producto <strong>" &
+                  ddlProductos.SelectedItem.Text &
+                  "</strong> quedará con solamente <strong>" &
+                  stockRestante.ToString() &
+                  "</strong> unidades disponibles luego de esta venta. " &
+                  "Se recomienda iniciar el proceso de reposición para evitar faltantes de stock."
+
+                lblMensaje.CssClass =
+"alert alert-warning d-block shadow-sm border-start border-5 border-warning fw-semibold"
+
+                ScriptManager.RegisterStartupScript(Me,
+        Me.GetType(),
+        "stockdeficiente",
+        "
+        Swal.fire({
+            icon: 'warning',
+            title: 'Stock Deficiente',
+            html: 'Luego de registrar esta venta, el producto <b>" & ddlProductos.SelectedItem.Text & "</b> tendrá solamente <b>" & stockRestante.ToString() & "</b> unidades en stock.',
+            background: '#f8f9fa',
+            color: '#333',
+            iconColor: '#ff4f00',
+            confirmButtonColor: '#ffa43b',
+            confirmButtonText: 'Aceptar'
+        });
+        ", True)
 
             End If
 
@@ -191,7 +504,7 @@ Public Class RegistrosVentas
         '===================================
         ' AGREGAR A SESSION
         '===================================
-        Dim dt As DataTable = Session("DetalleVenta")
+
 
         Dim row As DataRow = dt.NewRow()
 
@@ -206,19 +519,46 @@ Public Class RegistrosVentas
         row("IdProducto") = ddlProductos.SelectedValue
         row("Nombre") = ddlProductos.SelectedItem.Text
 
-        row("Cantidad") = Convert.ToDecimal(txtCantidadVendida.Text)
-        row("PrecioUnitarioVenta") = Convert.ToDecimal(txtPrecioUnitarioVenta.Text)
-        row("Subtotal") = Convert.ToDecimal(txtSubtotal.Text)
+        row("Cantidad") =
+Convert.ToInt32(txtCantidadVendida.Text)
+
+        row("PrecioUnitarioVenta") =
+Math.Round(
+Decimal.Parse(
+txtPrecioUnitarioVenta.Text,
+CultureInfo.InvariantCulture), 2)
+        row("ImpuestoIVA") =
+Math.Round(
+Decimal.Parse(
+txtImpuestos.Text,
+CultureInfo.GetCultureInfo("es-AR")),
+2)
+
+        row("Subtotal") =
+Math.Round(
+Decimal.Parse(
+txtSubtotal.Text,
+CultureInfo.InvariantCulture), 2)
 
         dt.Rows.Add(row)
 
         Session("DetalleVenta") = dt
 
-        lblMensaje.Text = "Registro de venta agregada correctamente"
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Producto Añadido',text: 'Producto agregado correctamente a la venta',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
 
         MostrarDetalle()
-        CalcularTotal()
-
+        CalcularSubtotalGeneral()
+        CalcularImporteTotal()
         LimpiarDetalle()
 
     End Sub
@@ -228,8 +568,8 @@ Public Class RegistrosVentas
     '====================================================
     Sub MostrarDetalle()
 
-        gvRegistroVentas.DataSource = Session("DetalleVenta")
-        gvRegistroVentas.DataBind()
+        gvDetalleVenta.DataSource = Session("DetalleVenta")
+        gvDetalleVenta.DataBind()
 
     End Sub
 
@@ -244,61 +584,234 @@ Public Class RegistrosVentas
 
         For Each row As DataRow In dt.Rows
 
-            total += Convert.ToDecimal(row("Subtotal"))
+            total += CType(row("Subtotal"), Decimal)
 
         Next
 
-        lblTotal.Text = total.ToString("0.00")
+        lblTotal.Text =
+total.ToString(
+"N2",
+CultureInfo.GetCultureInfo("es-AR"))
+
+    End Sub
+    '====================================================
+    ' CALCULAR SUBTOTAL GENERAL
+    '====================================================
+    Sub CalcularSubtotalGeneral()
+
+        Dim subtotalGeneral As Decimal = 0D
+
+        Dim dt As DataTable =
+    CType(Session("DetalleVenta"), DataTable)
+
+        If dt Is Nothing Then Exit Sub
+
+        For Each fila As DataRow In dt.Rows
+
+            subtotalGeneral +=
+        Convert.ToDecimal(fila("Subtotal"))
+
+        Next
+
+        lblSubtotalGeneral.Text =
+    subtotalGeneral.ToString(
+    "N2",
+    CultureInfo.GetCultureInfo("es-AR"))
 
     End Sub
 
     '====================================================
-    ' GUARDAR VENTA
+    ' CALCULAR TOTAL FINAL DE LA VENTA
+    '====================================================
+    Sub CalcularImporteTotal()
+
+        Dim subtotal As Decimal = 0D
+        Dim porcentajeIVA As Decimal = 0D
+        Dim importeIVA As Decimal = 0D
+        Dim importeIVA1 As Decimal = 0D
+        Dim total As Decimal = 0D
+
+        Decimal.TryParse(
+        lblSubtotalGeneral.Text,
+        NumberStyles.Any,
+        CultureInfo.GetCultureInfo("es-AR"),
+        subtotal)
+
+        Decimal.TryParse(
+        txtIVA.Text,
+        NumberStyles.Any,
+        CultureInfo.GetCultureInfo("es-AR"),
+        importeIVA)
+
+        Decimal.TryParse(
+        lblIvaFertilizantes.Text,
+        NumberStyles.Any,
+        CultureInfo.GetCultureInfo("es-AR"),
+        importeIVA1)
+
+
+        '===========================================
+        ' CALCULAR IMPORTE DEL IVA
+        '===========================================
+        'importeIVA = (subtotal * porcentajeIVA) / 100D
+
+        '===========================================
+        ' CALCULAR IMPORTE TOTAL
+        '===========================================
+        total = subtotal + importeIVA + importeIVA1
+
+        lblTotal.Text =
+        total.ToString(
+        "N2",
+        CultureInfo.GetCultureInfo("es-AR"))
+
+    End Sub
+
+    '====================================================
+    ' GUARDAR VENTA -- aqui se graba un registro en la tabla T_ventas y varios registros en T_detallesventas, grabar definitivamnete la venta
     '====================================================
     Protected Sub btnRegistrarVenta_Click(sender As Object, e As EventArgs) Handles btnRegistrarVenta.Click
 
-        If gvRegistroVentas.Rows.Count = 0 Then
+        If gvDetalleVenta.Rows.Count = 0 Then
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'warning',title: 'Atención',text: 'No hay registros de ventas',background: '#f8f9fa',color: '#333',confirmButtonColor: '#d33'});", True)
             Exit Sub
         End If
+
+        CalcularImporteTotal()
 
         Using con As New SqlConnection(conexion)
 
             con.Open()
 
+
+
+            '=========================================
+            ' VALIDAR EXISTENCIA DEL COMPROBANTE
+            '=========================================
+            Dim sqlExiste As String =
+"SELECT COUNT(*) FROM T_VENTAS
+ WHERE IdNumero=@IdNumero"
+
+            Dim cmdExiste As New SqlCommand(sqlExiste, con)
+
+            cmdExiste.Parameters.AddWithValue("@IdNumero", txtIdNumero.Text)
+
+            Dim existe As Integer =
+Convert.ToInt32(cmdExiste.ExecuteScalar())
+
+            If existe > 0 Then
+
+                ScriptManager.RegisterStartupScript(Me,
+    Me.GetType(),
+    "ComprobanteExiste",
+"
+Swal.fire({
+icon:'warning',
+title:'Comprobante existente',
+html:'El comprobante Nº <b>" & txtIdNumero.Text & "</b> ya se encuentra registrado en el sistema.<br><br>No es posible registrar nuevamente .',
+background:'#f8f9fa',
+color:'#333',
+iconColor:'#ff9800',
+confirmButtonColor:'#ff4f00'
+});
+", True)
+
+                Exit Sub
+
+            End If
+
+
+
+
             Dim trans As SqlTransaction = con.BeginTransaction()
 
             Try
 
-                Dim total As Decimal = Convert.ToDecimal(lblTotal.Text)
+                Dim total As Decimal
+
+                Decimal.TryParse(
+lblTotal.Text,
+NumberStyles.Any,
+CultureInfo.GetCultureInfo("es-AR"),
+total)
+
 
                 '=====================================
                 ' INSERTAR CABECERA VENTA
                 '=====================================
                 Dim sqlVenta As String = "INSERT INTO T_VENTAS
-                (IdNumero,
-                 IdCliente,
-                 FechaVenta,
-                 ImporteTotal,
-                 Facturacion,
-                 Observacion,
-                 TipodePago)
+(
+IdNumero,
+IdCliente,
+FechaVenta,
+SubtotalGeneral,
+IVA,
+ImporteTotal,
+Facturacion,
+Observacion,
+TipodePago
+)
 
-                 VALUES
-
-                (@IdNumero,
-                 @IdCliente,
-                 @FechaVenta,
-                 @ImporteTotal,
-                 @Facturacion,
-                 @Observacion,
-                 @TipodePago)"
+VALUES
+(
+@IdNumero,
+@IdCliente,
+@FechaVenta,
+@SubtotalGeneral,
+@IVA,
+@ImporteTotal,
+@Facturacion,
+@Observacion,
+@TipodePago
+)"
 
                 Dim cmdVenta As New SqlCommand(sqlVenta, con, trans)
 
                 cmdVenta.Parameters.AddWithValue("@IdNumero", txtIdNumero.Text)
                 cmdVenta.Parameters.AddWithValue("@IdCliente", ddlCliente.SelectedValue)
                 cmdVenta.Parameters.AddWithValue("@FechaVenta", Convert.ToDateTime(txtFechaVenta.Text))
-                cmdVenta.Parameters.AddWithValue("@ImporteTotal", total)
+
+                Dim subtotalGeneral As Decimal
+
+                Decimal.TryParse(
+lblSubtotalGeneral.Text,
+NumberStyles.Any,
+CultureInfo.GetCultureInfo("es-AR"),
+subtotalGeneral)
+
+                Dim ivaVenta As Decimal
+
+                Decimal.TryParse(
+txtIVA.Text,
+NumberStyles.Any,
+CultureInfo.GetCultureInfo("es-AR"),
+ivaVenta)
+
+                Dim pSubtotalGeneral As SqlParameter =
+cmdVenta.Parameters.Add(
+"@SubtotalGeneral",
+SqlDbType.Decimal)
+
+                pSubtotalGeneral.Precision = 18
+                pSubtotalGeneral.Scale = 2
+                pSubtotalGeneral.Value = subtotalGeneral
+
+                Dim pIVA As SqlParameter =
+cmdVenta.Parameters.Add(
+"@IVA",
+SqlDbType.Decimal)
+
+                pIVA.Precision = 18
+                pIVA.Scale = 2
+                pIVA.Value = ivaVenta
+                Dim pTotal As SqlParameter =
+cmdVenta.Parameters.Add(
+"@ImporteTotal",
+SqlDbType.Decimal)
+
+                pTotal.Precision = 18
+                pTotal.Scale = 2
+                pTotal.Value = total
                 cmdVenta.Parameters.AddWithValue("@Facturacion", ddlFacturacion.Text)
                 cmdVenta.Parameters.AddWithValue("@Observacion", txtObservacion.Text)
                 cmdVenta.Parameters.AddWithValue("@TipodePago", ddlTipoPago.Text)
@@ -332,9 +845,25 @@ Public Class RegistrosVentas
                     cmdDetalle.Parameters.AddWithValue("@IdNumero", row("IdNumero"))
                     cmdDetalle.Parameters.AddWithValue("@Cantidad", row("Cantidad"))
                     cmdDetalle.Parameters.AddWithValue("@IdProducto", row("IdProducto"))
-                    cmdDetalle.Parameters.AddWithValue("@PrecioUnitarioVenta", row("PrecioUnitarioVenta"))
-                    cmdDetalle.Parameters.AddWithValue("@Subtotal", row("Subtotal"))
+                    Dim pPrecio As SqlParameter =
+cmdDetalle.Parameters.Add(
+"@PrecioUnitarioVenta",
+SqlDbType.Decimal)
 
+                    pPrecio.Precision = 18
+                    pPrecio.Scale = 2
+                    pPrecio.Value =
+Convert.ToDecimal(row("PrecioUnitarioVenta"))
+
+                    Dim pSubtotal As SqlParameter =
+cmdDetalle.Parameters.Add(
+"@Subtotal",
+SqlDbType.Decimal)
+
+                    pSubtotal.Precision = 18
+                    pSubtotal.Scale = 2
+                    pSubtotal.Value =
+Convert.ToDecimal(row("Subtotal"))
                     cmdDetalle.ExecuteNonQuery()
 
                     '=====================================
@@ -353,39 +882,28 @@ Public Class RegistrosVentas
 
                 Next
 
-                '=====================================
-                ' ACTUALIZAR SALDO CLIENTE
-                '=====================================
-                If ddlTipoPago.Text = "Cuenta Corriente" Then
 
-                    Dim sqlSaldo As String = "UPDATE T_CLIENTES
-                                              SET SaldoCliente = SaldoCliente + @Saldo
-                                              WHERE IdCliente=@IdCliente"
-
-                    Dim cmdSaldo As New SqlCommand(sqlSaldo, con, trans)
-
-                    cmdSaldo.Parameters.AddWithValue("@Saldo", total)
-                    cmdSaldo.Parameters.AddWithValue("@IdCliente", ddlCliente.SelectedValue)
-
-                    cmdSaldo.ExecuteNonQuery()
-
-                End If
 
                 trans.Commit()
 
-                ScriptManager.RegisterStartupScript(Me, Me.GetType(),
-                "msg", "alert('Venta registrada correctamente');", True)
-
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Venta Registrada',text: 'La transacción fue registrada exitosamente en el sistema',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
                 LimpiarTodo()
 
-                CargarVentas()
+                CargarVentas("")
 
             Catch ex As Exception
 
                 trans.Rollback()
-
-                ScriptManager.RegisterStartupScript(Me, Me.GetType(),
-                "msg", "alert('Error: " & ex.Message.Replace("'", "") & "');", True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'error',title: 'Error',text: 'Ocurrió un problema al registrar la venta',background: '#f8f9fa',color: '#333',confirmButtonColor: '#d33'});", True)
 
             End Try
 
@@ -394,37 +912,64 @@ Public Class RegistrosVentas
     End Sub
 
     '====================================================
-    ' CARGAR VENTAS
+    ' CARGAR VENTAS -- mostrar en grilla de forma definitiva por eso los inner, cuando se guardo la venta y agrego productos bajo el mismo num de comprobante
     '====================================================
-    Sub CargarVentas()
+    Sub CargarVentas(ByVal filtro As String)
 
         Using con As New SqlConnection(conexion)
 
-            Dim sql As String = "SELECT
-                                V.IdNumero,
-                                V.Facturacion,
-                                C.RazonSocial,
-                                V.FechaVenta,
-                                V.TipodePago,
-                                P.Nombre,
-                                D.Cantidad,
-                                D.PrecioUnitarioVenta,
-                                D.Subtotal
+            Dim sql As String = "
+     SELECT
+    V.IdNumero,
+    V.Facturacion,
+    C.RazonSocial,
+    V.FechaVenta,
+    V.TipodePago,
 
-                                FROM T_VENTAS V
+    P.Nombre,
 
-                                INNER JOIN T_CLIENTES C
-                                ON V.IdCliente = C.IdCliente
+    D.IdProducto,
+    D.Cantidad,
+    D.PrecioUnitarioVenta,
+    D.Subtotal,
 
-                                INNER JOIN T_DETALLESVENTAS D
-                                ON V.IdNumero = D.IdNumero
+    V.SubtotalGeneral,
+    V.IVA,
+    V.ImporteTotal
 
-                                INNER JOIN T_PRODUCTOS P
-                                ON D.IdProducto = P.IdProducto
+FROM T_VENTAS V
 
-                                ORDER BY V.IdNumero DESC"
+INNER JOIN T_CLIENTES C
+ON V.IdCliente = C.IdCliente
 
-            Dim da As New SqlDataAdapter(sql, con)
+INNER JOIN T_DETALLESVENTAS D
+ON V.IdNumero = D.IdNumero
+
+INNER JOIN T_PRODUCTOS P
+ON D.IdProducto = P.IdProducto "
+
+            If filtro.Trim() <> "" Then
+
+                sql &= "
+            WHERE
+                C.RazonSocial LIKE @Filtro
+                OR
+                CAST(V.IdNumero AS VARCHAR(50)) LIKE @Filtro "
+
+            End If
+
+            sql &= "
+        ORDER BY V.IdNumero DESC"
+
+            Dim cmd As New SqlCommand(sql, con)
+
+            If filtro.Trim() <> "" Then
+
+                cmd.Parameters.AddWithValue("@Filtro", filtro & "%")
+
+            End If
+
+            Dim da As New SqlDataAdapter(cmd)
 
             Dim dt As New DataTable()
 
@@ -438,19 +983,66 @@ Public Class RegistrosVentas
     End Sub
 
     '====================================================
-    ' ELIMINAR FILA DETALLE
+    ' ELIMINAR FILA DETALLE -- RowDeleting es el evento que se programa tambien desde el archivo .aspx en el control GridView para eliminar un registro o fila desde la grilla
     '====================================================
-    Protected Sub gvRegistroVentas_RowDeleting(sender As Object, e As GridViewDeleteEventArgs) Handles gvRegistroVentas.RowDeleting
+    Protected Sub gvDetalleVenta_RowDeleting(
+    sender As Object,
+    e As GridViewDeleteEventArgs) _
+    Handles gvDetalleVenta.RowDeleting
 
-        Dim dt As DataTable = Session("DetalleVenta")
+        Dim dt As DataTable =
+    CType(Session("DetalleVenta"), DataTable)
 
-        dt.Rows.RemoveAt(e.RowIndex)
+        '========================================
+        ' OBTENER NOMBRE DEL PRODUCTO
+        '========================================
+        Dim nombreProducto As String =
+    gvDetalleVenta.DataKeys(e.RowIndex).Value.ToString()
+
+        '========================================
+        ' BUSCAR Y ELIMINAR FILA
+        '========================================
+        For i As Integer = dt.Rows.Count - 1 To 0 Step -1
+
+            If dt.Rows(i)("Nombre").ToString() =
+           nombreProducto Then
+
+                dt.Rows.RemoveAt(i)
+
+                Exit For
+
+            End If
+
+        Next
 
         Session("DetalleVenta") = dt
 
         MostrarDetalle()
+        CalcularSubtotalGeneral()
 
-        CalcularTotal()
+        CalcularImporteTotal()
+
+        ScriptManager.RegisterStartupScript(
+    Me,
+    Me.GetType(),
+    "msg",
+    "Swal.fire({
+        icon: 'success',
+        title: 'Producto Eliminado',
+        text: 'Producto eliminado correctamente',
+        background: '#f8f9fa',
+        color: '#333',
+        iconColor: '#ff4f00',
+        confirmButtonColor: '#ffa43b',
+        confirmButtonText: 'Aceptar',
+        timer: 3500,
+        timerProgressBar: true
+    });",
+    True)
+
+        LimpiarDetalle()
+
+
 
     End Sub
 
@@ -461,82 +1053,12 @@ Public Class RegistrosVentas
 
         gvRegistroVentas.PageIndex = e.NewPageIndex
 
-        CargarVentas()
+        CargarVentas("")
 
     End Sub
 
-    '====================================================
-    ' SELECCIONAR FILA
-    '====================================================
-    Protected Sub gvRegistroVentas_SelectedIndexChanged(sender As Object, e As EventArgs) Handles gvRegistroVentas.SelectedIndexChanged
 
-        Dim fila As GridViewRow = gvRegistroVentas.SelectedRow
 
-        txtIdNumero.Text = fila.Cells(0).Text
-
-        ddlFacturacion.Text = fila.Cells(1).Text
-
-        ddlCliente.ClearSelection()
-
-        If ddlCliente.Items.FindByText(fila.Cells(2).Text) IsNot Nothing Then
-
-            ddlCliente.Items.FindByText(fila.Cells(2).Text).Selected = True
-
-        End If
-
-        txtFechaVenta.Text = Convert.ToDateTime(fila.Cells(3).Text).ToString("yyyy-MM-dd")
-
-        ddlTipoPago.Text = fila.Cells(4).Text
-
-        ddlProductos.ClearSelection()
-
-        If ddlProductos.Items.FindByText(fila.Cells(5).Text) IsNot Nothing Then
-
-            ddlProductos.Items.FindByText(fila.Cells(5).Text).Selected = True
-
-        End If
-
-        txtCantidadVendida.Text = fila.Cells(6).Text
-
-        txtPrecioUnitarioVenta.Text = fila.Cells(7).Text
-
-        txtSubtotal.Text = fila.Cells(8).Text
-
-    End Sub
-
-    '====================================================
-    ' MODIFICAR VENTA
-    '====================================================
-    Protected Sub btnModificarVenta_Click(sender As Object, e As EventArgs) Handles btnModificarVenta.Click
-
-        Using con As New SqlConnection(conexion)
-
-            con.Open()
-
-            Dim sql As String = "UPDATE T_VENTAS
-                                 SET IdCliente=@IdCliente,
-                                     FechaVenta=@FechaVenta,
-                                     Facturacion=@Facturacion,
-                                     Observacion=@Observacion,
-                                     TipodePago=@TipodePago
-                                 WHERE IdNumero=@IdNumero"
-
-            Dim cmd As New SqlCommand(sql, con)
-
-            cmd.Parameters.AddWithValue("@IdNumero", txtIdNumero.Text)
-            cmd.Parameters.AddWithValue("@IdCliente", ddlCliente.SelectedValue)
-            cmd.Parameters.AddWithValue("@FechaVenta", txtFechaVenta.Text)
-            cmd.Parameters.AddWithValue("@Facturacion", ddlFacturacion.Text)
-            cmd.Parameters.AddWithValue("@Observacion", txtObservacion.Text)
-            cmd.Parameters.AddWithValue("@TipodePago", ddlTipoPago.Text)
-
-            cmd.ExecuteNonQuery()
-
-        End Using
-
-        CargarVentas()
-
-    End Sub
 
     '====================================================
     ' LIMPIAR DETALLE
@@ -546,6 +1068,9 @@ Public Class RegistrosVentas
         txtCantidadVendida.Text = ""
         txtPrecioUnitarioVenta.Text = ""
         txtSubtotal.Text = ""
+        ddlProductos.SelectedIndex = 0
+        txtImpuestos.Text = ""
+
 
     End Sub
 
@@ -562,6 +1087,18 @@ Public Class RegistrosVentas
         txtSubtotal.Text = ""
 
         lblTotal.Text = "0.00"
+        ddlCliente.SelectedIndex = 0
+        ddlProductos.SelectedIndex = 0
+        ddlFacturacion.SelectedIndex = 0
+        ddlTipoPago.SelectedIndex = 0
+        txtBuscar.Text = ""
+        lblSubtotalGeneral.Text = "0.00"
+        txtIVA.Text = "0.00"
+        lblMensaje.Text = ""
+        lblIvaFertilizantes.Text = "0.00"
+
+        lblMensaje.CssClass = "alert d-none"
+
 
         CrearTablaDetalle()
         MostrarDetalle()
@@ -577,4 +1114,402 @@ Public Class RegistrosVentas
 
     End Sub
 
+    Private Sub btnConsultar_Click(sender As Object, e As EventArgs) Handles btnConsultar.Click
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Búsqueda exitosa',text: 'Se localizaron correctamente los datos de la venta realizada',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
+        CargarVentas(txtBuscar.Text.Trim())
+        LimpiarTodo()
+
+    End Sub
+
+
+    Protected Sub gvDetalleVenta_RowCommand(sender As Object, e As GridViewCommandEventArgs)
+
+        If e.CommandName = "Editar" Then
+
+            Dim index As Integer =
+            Convert.ToInt32(e.CommandArgument)
+
+            Dim dt As DataTable =
+            Session("DetalleVenta")
+
+            '================================================
+            ' GUARDAR INDICE EN SESSION
+            '================================================
+            Session("IndiceEditar") = index
+
+            '================================================
+            ' CARGAR DATOS AL FORMULARIO
+            '================================================
+            txtIdNumero.Text =
+            dt.Rows(index)("IdNumero").ToString()
+
+            ddlFacturacion.Text =
+            dt.Rows(index)("Facturacion").ToString()
+
+            txtFechaVenta.Text =
+            Convert.ToDateTime(dt.Rows(index)("FechaVenta")).ToString("yyyy-MM-dd")
+
+            ddlTipoPago.Text =
+            dt.Rows(index)("TipodePago").ToString()
+
+            ddlCliente.SelectedValue =
+            dt.Rows(index)("IdCliente").ToString()
+
+            ddlProductos.SelectedValue =
+            dt.Rows(index)("IdProducto").ToString()
+
+            txtCantidadVendida.Text =
+            dt.Rows(index)("Cantidad").ToString()
+
+            txtPrecioUnitarioVenta.Text =
+Convert.ToDecimal(
+dt.Rows(index)("PrecioUnitarioVenta")
+).ToString(
+"0.00",
+Globalization.CultureInfo.InvariantCulture)
+
+            txtImpuestos.Text =
+Convert.ToDecimal(
+dt.Rows(index)("ImpuestoIVA")
+).ToString(
+"N2",
+CultureInfo.GetCultureInfo("es-AR"))
+
+            txtSubtotal.Text =
+Convert.ToDecimal(
+dt.Rows(index)("Subtotal")
+).ToString(
+"0.00",
+Globalization.CultureInfo.InvariantCulture)
+
+
+        End If
+
+    End Sub
+
+
+
+    Protected Sub gvRegistroVentas_RowDeleting(sender As Object, e As GridViewDeleteEventArgs) Handles gvRegistroVentas.RowDeleting
+
+        Dim idNumero As Long =
+Convert.ToInt64(
+gvRegistroVentas.DataKeys(e.RowIndex).Values("IdNumero"))
+
+        Dim idProducto As Long =
+Convert.ToInt64(
+gvRegistroVentas.DataKeys(e.RowIndex).Values("IdProducto"))
+
+        Using con As New SqlConnection(conexion)
+
+            con.Open()
+
+            Dim trans As SqlTransaction = con.BeginTransaction()
+
+            Try
+
+                '========================================
+                ' ELIMINAR DETALLE
+                '========================================
+                Dim sqlDetalle As String = "
+            DELETE FROM T_DETALLESVENTAS
+            WHERE IdNumero=@IdNumero
+            AND IdProducto=@IdProducto"
+
+                Dim cmdDetalle As New SqlCommand(sqlDetalle, con, trans)
+
+                cmdDetalle.Parameters.AddWithValue("@IdNumero", idNumero)
+                cmdDetalle.Parameters.AddWithValue("@IdProducto", idProducto)
+
+                cmdDetalle.ExecuteNonQuery()
+
+                '========================================
+                ' VERIFICAR SI QUEDAN DETALLES
+                '========================================
+                Dim sqlVerificar As String = "
+            SELECT COUNT(*)
+            FROM T_DETALLESVENTAS
+            WHERE IdNumero=@IdNumero"
+
+                Dim cmdVerificar As New SqlCommand(sqlVerificar, con, trans)
+
+                cmdVerificar.Parameters.AddWithValue("@IdNumero", idNumero)
+
+                Dim cantidad As Integer =
+            Convert.ToInt32(cmdVerificar.ExecuteScalar())
+
+                '========================================
+                ' SI NO QUEDAN DETALLES
+                ' ELIMINAR CABECERA
+                '========================================
+                If cantidad = 0 Then
+
+                    Dim sqlVenta As String = "
+                DELETE FROM T_VENTAS
+                WHERE IdNumero=@IdNumero"
+
+                    Dim cmdVenta As New SqlCommand(sqlVenta, con, trans)
+
+                    cmdVenta.Parameters.AddWithValue("@IdNumero", idNumero)
+
+                    cmdVenta.ExecuteNonQuery()
+
+                End If
+
+                trans.Commit()
+
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Venta Eliminada',text: 'La venta se eliminó exitosamente del sistema',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
+                CargarVentas("")
+
+            Catch ex As Exception
+
+                trans.Rollback()
+
+
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'error',title: 'Error',text: 'Ocurrió un error al eliminar la venta',background: '#f8f9fa',color: '#333',confirmButtonColor: '#d33'});", True)
+
+
+            End Try
+
+        End Using
+
+    End Sub
+
+    Protected Sub gvDetalleVenta_PageIndexChanging(sender As Object, e As GridViewPageEventArgs) Handles gvDetalleVenta.PageIndexChanging
+
+
+        gvDetalleVenta.PageIndex = e.NewPageIndex
+
+        MostrarDetalle()
+
+
+    End Sub
+
+    Private Sub btnModificar_Click(sender As Object, e As EventArgs) Handles btnModificar.Click
+
+
+        If Session("IndiceEditar") Is Nothing Then
+
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(),
+"msg",
+"Swal.fire({
+    icon: 'warning',
+    title: 'Atención',
+    text: 'Debe seleccionar un registro para editar',
+    background: '#f8f9fa',
+    color: '#333',
+    iconColor: '#ff4f00',
+    confirmButtonColor: '#ffa43b',
+    confirmButtonText: 'Aceptar',
+    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
+            Exit Sub
+
+        End If
+        '===================================
+        ' VALIDAR STOCK
+        '===================================
+        Using con As New SqlConnection(conexion)
+
+            con.Open()
+
+            Dim sqlStock As String = "
+SELECT Stock
+FROM T_PRODUCTOS
+WHERE IdProducto=@IdProducto
+AND Estado = 1"
+
+            Dim cmdStock As New SqlCommand(sqlStock, con)
+
+            cmdStock.Parameters.AddWithValue("@IdProducto", ddlProductos.SelectedValue)
+
+            Dim stockActual As Integer =
+        Convert.ToInt32(cmdStock.ExecuteScalar())
+
+            Dim cantidadVendida As Integer =
+        Convert.ToInt32(txtCantidadVendida.Text)
+
+            Dim stockRestante As Integer =
+        stockActual - cantidadVendida
+
+            '========================================
+            ' NO PERMITIR VENDER MÁS DE LO DISPONIBLE
+            '========================================
+            If cantidadVendida > stockActual Then
+
+                ScriptManager.RegisterStartupScript(Me,
+        Me.GetType(),
+        "sinstock",
+        "
+        Swal.fire({
+            icon: 'error',
+            title: 'Stock insuficiente',
+            html: 'El producto <b>" & ddlProductos.SelectedItem.Text & "</b> posee solamente <b>" & stockActual.ToString() & "</b> unidades disponibles.',
+            background: '#f8f9fa',
+            color: '#333',
+            confirmButtonColor: '#d33'
+        });
+        ", True)
+
+                Exit Sub
+
+            End If
+
+            '========================================
+            ' STOCK DEFICIENTE
+            '========================================
+            If stockRestante <= 10 Then
+
+                lblMensaje.Text = "<i class='bi bi-exclamation-triangle-fill me-2'></i>" &
+                  "Advertencia de Inventario: El producto <strong>" &
+                  ddlProductos.SelectedItem.Text &
+                  "</strong> quedará con solamente <strong>" &
+                  stockRestante.ToString() &
+                  "</strong> unidades disponibles luego de esta venta. " &
+                  "Se recomienda iniciar el proceso de reposición para evitar faltantes de stock."
+
+                lblMensaje.CssClass =
+"alert alert-warning d-block shadow-sm border-start border-5 border-warning fw-semibold"
+
+                ScriptManager.RegisterStartupScript(Me,
+        Me.GetType(),
+        "stockdeficiente",
+        "
+        Swal.fire({
+            icon: 'warning',
+            title: 'Stock Deficiente',
+            html: 'Luego de registrar esta venta, el producto <b>" & ddlProductos.SelectedItem.Text & "</b> tendrá solamente <b>" & stockRestante.ToString() & "</b> unidades en stock.',
+            background: '#f8f9fa',
+            color: '#333',
+            iconColor: '#ff4f00',
+            confirmButtonColor: '#ffa43b',
+            confirmButtonText: 'Aceptar'
+        });
+        ", True)
+
+            End If
+
+        End Using
+        CalcularSubtotal()
+        Dim index As Integer =
+        Convert.ToInt32(Session("IndiceEditar"))
+
+        Dim dt As DataTable =
+        Session("DetalleVenta")
+
+        '===========================================
+        ' ACTUALIZAR FILA
+        '===========================================
+        dt.Rows(index)("IdNumero") =
+        txtIdNumero.Text
+
+        dt.Rows(index)("Facturacion") =
+        ddlFacturacion.Text
+
+        dt.Rows(index)("FechaVenta") =
+        txtFechaVenta.Text
+
+        dt.Rows(index)("TipodePago") =
+        ddlTipoPago.Text
+
+        dt.Rows(index)("IdCliente") =
+        ddlCliente.SelectedValue
+
+        dt.Rows(index)("RazonSocial") =
+        ddlCliente.SelectedItem.Text
+
+        dt.Rows(index)("IdProducto") =
+        ddlProductos.SelectedValue
+
+        dt.Rows(index)("Nombre") =
+        ddlProductos.SelectedItem.Text
+
+        dt.Rows(index)("Cantidad") =
+        Convert.ToDecimal(txtCantidadVendida.Text)
+
+        dt.Rows(index)("PrecioUnitarioVenta") =
+Math.Round(
+Decimal.Parse(
+txtPrecioUnitarioVenta.Text,
+CultureInfo.InvariantCulture), 2)
+
+        dt.Rows(index)("ImpuestoIVA") =
+Math.Round(
+Decimal.Parse(
+txtImpuestos.Text,
+CultureInfo.GetCultureInfo("es-AR")),
+2)
+
+
+        dt.Rows(index)("Subtotal") =
+Math.Round(
+Decimal.Parse(
+txtSubtotal.Text,
+CultureInfo.InvariantCulture), 2)
+
+        '===========================================
+        ' GUARDAR SESSION
+        '===========================================
+        Session("DetalleVenta") = dt
+
+        '===========================================
+        ' RECARGAR GRILLA
+        '===========================================
+        MostrarDetalle()
+        CalcularSubtotalGeneral()
+        CalcularImporteTotal()
+        LimpiarDetalle()
+
+        Session.Remove("IndiceEditar")
+
+
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Modificación exitosa',text: 'Detalle modificado correctamente',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
+
+    End Sub
+
+    Protected Sub ddlFacturacion_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlFacturacion.SelectedIndexChanged
+        If ddlProductos.SelectedIndex > 0 Then
+
+            ddlProductos_SelectedIndexChanged(Nothing, Nothing)
+
+        End If
+    End Sub
 End Class

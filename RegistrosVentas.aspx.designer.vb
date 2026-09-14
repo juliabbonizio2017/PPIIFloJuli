@@ -95,6 +95,15 @@ Partial Public Class RegistrosVentas
     Protected WithEvents txtPrecioUnitarioVenta As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''Control txtImpuestos.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents txtImpuestos As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''Control txtSubtotal.
     '''</summary>
     '''<remarks>
@@ -113,13 +122,13 @@ Partial Public Class RegistrosVentas
     Protected WithEvents btnAgregarVenta As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
-    '''Control btnModificarVenta.
+    '''Control btnModificar.
     '''</summary>
     '''<remarks>
     '''Campo generado automáticamente.
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
-    Protected WithEvents btnModificarVenta As Global.System.Web.UI.WebControls.Button
+    Protected WithEvents btnModificar As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
     '''Control btnCerrar.
@@ -131,6 +140,15 @@ Partial Public Class RegistrosVentas
     Protected WithEvents btnCerrar As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
+    '''Control gvDetalleVenta.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents gvDetalleVenta As Global.System.Web.UI.WebControls.GridView
+
+    '''<summary>
     '''Control lblMensaje.
     '''</summary>
     '''<remarks>
@@ -140,13 +158,49 @@ Partial Public Class RegistrosVentas
     Protected WithEvents lblMensaje As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''Control gvRegistroVentas.
+    '''Control lblSubtotalGeneral.
     '''</summary>
     '''<remarks>
     '''Campo generado automáticamente.
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
-    Protected WithEvents gvRegistroVentas As Global.System.Web.UI.WebControls.GridView
+    Protected WithEvents lblSubtotalGeneral As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''Control fertil.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents fertil As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
+    '''Control lblIvaFertilizantes.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents lblIvaFertilizantes As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''Control txtIVA.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents txtIVA As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''Control lblTotal.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents lblTotal As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''Control btnRegistrarVenta.
@@ -158,11 +212,38 @@ Partial Public Class RegistrosVentas
     Protected WithEvents btnRegistrarVenta As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
-    '''Control lblTotal.
+    '''Control lblMensaje1.
     '''</summary>
     '''<remarks>
     '''Campo generado automáticamente.
     '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
     '''</remarks>
-    Protected WithEvents lblTotal As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents lblMensaje1 As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''Control txtBuscar.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents txtBuscar As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''Control btnConsultar.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents btnConsultar As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''Control gvRegistroVentas.
+    '''</summary>
+    '''<remarks>
+    '''Campo generado automáticamente.
+    '''Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+    '''</remarks>
+    Protected WithEvents gvRegistroVentas As Global.System.Web.UI.WebControls.GridView
 End Class

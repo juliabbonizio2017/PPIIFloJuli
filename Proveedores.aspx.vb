@@ -31,7 +31,8 @@ Public Class Proveedores
             INNER JOIN T_PROVINCIAS b ON b.IdProvincia=a.IdProvincia
             INNER JOIN T_LOCALIDADES c ON c.IdLocalidad=a.IdLocalidad
             INNER JOIN T_CONDIVA d ON d.IdConIva=a.IdCodIva
-            WHERE RazonSocial LIKE @filtro"
+           WHERE a.Estado = 1
+AND a.RazonSocial LIKE @filtro"
 
             Dim cmd As New SqlCommand(sql, con)
 
@@ -65,6 +66,7 @@ Public Class Proveedores
             ddlCondIva.DataTextField = "CondicionIva"
             ddlCondIva.DataValueField = "IdConIva"
             ddlCondIva.DataBind()
+            ddlCondIva.Items.Insert(0, New ListItem("Seleccione Condición de IVA", "0"))
 
         End Using
 
@@ -89,7 +91,7 @@ Public Class Proveedores
             ddlProvincia.DataValueField = "IdProvincia"
             ddlProvincia.DataBind()
 
-            ddlProvincia.Items.Insert(0, New ListItem("Seleccione Provincia", "1"))
+            ddlProvincia.Items.Insert(0, New ListItem("Seleccione Provincia", "0"))
 
         End Using
 
@@ -115,7 +117,7 @@ Public Class Proveedores
             ddlLocalidad.DataValueField = "IdLocalidad"
             ddlLocalidad.DataBind()
 
-            ddlLocalidad.Items.Insert(0, New ListItem("Seleccione Localidad", "1"))
+            ddlLocalidad.Items.Insert(0, New ListItem("Seleccione Localidad", "0"))
 
         End Using
 
@@ -128,9 +130,23 @@ Public Class Proveedores
 
     Protected Sub btnConsultar_Click(sender As Object, e As EventArgs) Handles btnConsultar.Click
 
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Búsqueda exitosa',text: 'Se localizaron correctamente los datos del proveedor solicitado',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
         CargarProveedores(txtBuscar.Text)
+        LimpiarCampos()
 
     End Sub
+
+
 
     '========================
     ' AGREGAR PROVEEDORES
@@ -138,12 +154,115 @@ Public Class Proveedores
 
     Protected Sub btnAgregar_Click(sender As Object, e As EventArgs) Handles btnAgregar.Click
 
+
+        If txtRazonSocial.Text = "" Or txtCuit.Text = "" Or ddlCondIva.SelectedValue = "0" Or ddlLocalidad.SelectedValue = "0" Or ddlProvincia.SelectedValue = "" Or txtDomicilio.Text = "" Or txtTelefono.Text = "" Then
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(),
+"msg",
+"Swal.fire({
+    icon: 'warning',
+    title: 'Datos Incompletos',
+    text: 'Se detectaron campos obligatorios sin completar. Revise la información ingresada e intente nuevamente',
+    background: '#f8f9fa',
+    color: '#333',
+    iconColor: '#ff4f00',
+    confirmButtonColor: '#ffa43b',
+    confirmButtonText: 'Aceptar',
+    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
+            Exit Sub
+        End If
+
+
+
         Using con As New SqlConnection(conexion)
 
-            Dim sql As String = "INSERT INTO T_PROVEEDORES
-            (RazonSocial,Cuit,Domicilio,IdLocalidad,IdProvincia,IdCodIva,Telefono)
-            VALUES
-            (@RazonSocial,@Cuit,@Domicilio,@IdLocalidad,@IdProvincia,@IdCodIva,@Telefono)"
+            con.Open()
+
+            '=========================================
+            ' VALIDAR PROVEEDOR EXISTENTE ACTIVO
+            '=========================================
+
+            Dim sqlActivo As String =
+        "SELECT IdProveedor
+FROM T_PROVEEDORES
+WHERE Estado = 1
+AND Cuit = @Cuit"
+
+            Dim cmdActivo As New SqlCommand(sqlActivo, con)
+
+            cmdActivo.Parameters.AddWithValue("@Cuit", txtCuit.Text.Trim())
+
+            Dim resultadoActivo = cmdActivo.ExecuteScalar()
+
+            If resultadoActivo IsNot Nothing Then
+
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(),
+            "msg",
+            "Swal.fire({
+                icon:'warning',
+                title:'Proveedor Existente',
+                text:'El proveedor ya se encuentra registrado en el sistema ',
+                background: '#f8f9fa',
+                color: '#333',
+                iconColor: '#ff4f00',
+                confirmButtonColor: '#ffa43b',
+                confirmButtonText: 'Aceptar',
+                timer: 3500,
+                timerProgressBar: true,
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            });", True)
+
+                Exit Sub
+
+            End If
+
+
+
+        End Using
+
+        '=========================================
+        ' INSERTAR NUEVO PROVEEDOR
+        '=========================================
+
+        Using con As New SqlConnection(conexion)
+
+            Dim sql As String =
+        "INSERT INTO T_PROVEEDORES
+        (
+        RazonSocial,
+        Cuit,
+        Domicilio,
+        IdLocalidad,
+        IdProvincia,
+        IdCodIva,
+        Telefono,
+        Estado
+        )
+        VALUES
+        (
+        @RazonSocial,
+        @Cuit,
+        @Domicilio,
+        @IdLocalidad,
+        @IdProvincia,
+        @IdCodIva,
+        @Telefono,
+        @Estado
+        )"
 
             Dim cmd As New SqlCommand(sql, con)
 
@@ -154,22 +273,38 @@ Public Class Proveedores
             cmd.Parameters.AddWithValue("@IdProvincia", ddlProvincia.SelectedValue)
             cmd.Parameters.AddWithValue("@IdCodIva", ddlCondIva.SelectedValue)
             cmd.Parameters.AddWithValue("@Telefono", txtTelefono.Text)
-
+            cmd.Parameters.AddWithValue("@Estado", 1)
 
             con.Open()
             cmd.ExecuteNonQuery()
 
         End Using
 
-        lblMensaje.Text = "Proveedor agregado correctamente"
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg",
+    "Swal.fire({
+        icon:'success',
+        title:'Proveedor Registrado',
+        text:'El proveedor ha sido registrado exitosamente en el sistema',
+        background:'#f8f9fa',
+        color:'#333',
+        iconColor:'#ff4f00',
+        confirmButtonColor:'#ffa43b',
+        confirmButtonText:'Aceptar',
+        timer:3500,
+        timerProgressBar:true,
+        showClass:{
+            popup:'animate__animated animate__fadeInDown'
+        },
+        hideClass:{
+            popup:'animate__animated animate__fadeOutUp'
+        }
+    });", True)
 
         LimpiarCampos()
-
 
         CargarProveedores("")
 
     End Sub
-
 
 
     '========================
@@ -191,6 +326,51 @@ Public Class Proveedores
     '========================
 
     Protected Sub btnModificar_Click(sender As Object, e As EventArgs) Handles btnModificar.Click
+
+        Using conValida As New SqlConnection(conexion)
+
+            Dim sqlValidacion As String =
+    "SELECT COUNT(*)
+     FROM T_PROVEEDORES
+     WHERE IdProveedor = @IdProveedor"
+
+            Dim cmdValidacion As New SqlCommand(sqlValidacion, conValida)
+
+            cmdValidacion.Parameters.AddWithValue("@IdProveedor",
+                                          txtIdProveedor.Text)
+
+            conValida.Open()
+
+            Dim existe As Integer =
+        Convert.ToInt32(cmdValidacion.ExecuteScalar())
+
+            If existe = 0 Then
+
+                ScriptManager.RegisterStartupScript(Me,
+        Me.GetType(),
+        "msg",
+        "Swal.fire({
+            icon:'warning',
+            title:'Proveedor No Registrado',
+            text:'El proveedor no posee antecedentes de registro en el sistema. Complete los datos requeridos para efectuar su incorporación.',
+            background:'#f8f9fa',
+            color:'#333',
+            iconColor:'#ff4f00',
+            confirmButtonColor:'#ffa43b',
+            confirmButtonText:'Aceptar'
+        });", True)
+
+                Exit Sub
+
+            End If
+
+        End Using
+
+
+
+
+
+
 
         Using con As New SqlConnection(conexion)
 
@@ -221,7 +401,16 @@ Public Class Proveedores
 
         End Using
 
-        lblMensaje.Text = "Proveedor modificado correctamente"
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Proveedor Modificado',text: 'El proveedor ha sido modificado correctamente',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
 
         LimpiarCampos()
 
@@ -241,7 +430,10 @@ Public Class Proveedores
 
             Using con As New SqlConnection(conexion)
 
-                Dim sql As String = "DELETE FROM T_PROVEEDORES WHERE IdProveedor=@Id"
+                Dim sql As String = "
+        UPDATE T_PROVEEDORES
+        SET Estado = 0
+        WHERE IdProveedor = @Id"
 
                 Dim cmd As New SqlCommand(sql, con)
 
@@ -252,7 +444,18 @@ Public Class Proveedores
 
             End Using
 
-            lblMensaje.Text = "Proveedor eliminado"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "Swal.fire({icon: 'success',title: 'Proveedor Inactivado',text: ' El Proveedor ha sido inactivado correctamente del sistema',background: '#f8f9fa',color: '#333',iconColor: '#ff4f00',confirmButtonColor: '#ffa43b',confirmButtonText: 'Aceptar',    timer: 3500,
+    timerProgressBar: true,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+});",
+True)
+
+            LimpiarCampos()
 
             CargarProveedores("")
 
@@ -267,7 +470,10 @@ Public Class Proveedores
 
             Using con As New SqlConnection(conexion)
 
-                Dim sql As String = "SELECT * FROM T_PROVEEDORES WHERE IdProveedor=@Id"
+                Dim sql As String = "SELECT *
+FROM T_PROVEEDORES
+WHERE IdProveedor=@Id
+AND Estado=1"
 
                 Dim cmd As New SqlCommand(sql, con)
                 cmd.Parameters.AddWithValue("@Id", id)
@@ -293,7 +499,21 @@ Public Class Proveedores
 
             End Using
 
-            lblMensaje.Text = "Proveedor cargado para edición"
+            ScriptManager.RegisterStartupScript(Me,
+                                    Me.GetType(),
+                                    "msgEditar",
+                                    "Swal.fire({" &
+                                    "icon:'info'," &
+                                    "title:'Modo Edición'," &
+                                    "text:'Los datos del proveedor fueron cargados correctamente.'," &
+                                    "background:'#f8f9fa'," &
+                                    "color:'#333'," &
+                                    "confirmButtonColor:'#ff4f00'," &
+                                    "confirmButtonText:'Aceptar'," &
+                                    "timer:3000," &
+                                    "timerProgressBar:true" &
+                                    "});",
+                                    True)
 
         End If
 
@@ -312,6 +532,23 @@ Public Class Proveedores
         txtDomicilio.Text = ""
         txtTelefono.Text = ""
 
+
+
+        txtBuscar.Text = ""
+        ddlCondIva.SelectedIndex = 0
+        ddlLocalidad.SelectedIndex = 0
+        ddlProvincia.SelectedIndex = 0
+
+
+    End Sub
+
+
+    Protected Sub btnReactivarProveedor_Click(
+    sender As Object,
+    e As EventArgs) _
+    Handles btnReactivarProveedor.Click
+
+        Response.Redirect("ProveedoresInactivos.aspx")
 
     End Sub
 
